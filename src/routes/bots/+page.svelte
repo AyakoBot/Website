@@ -13,23 +13,15 @@
 <!--
 	/bots - the family hub.
 
-	This page is the remedy top.gg's own Bot Guidelines prescribe for a bot family:
-	sibling bots built on shared code must not be submitted individually, they belong
-	"in your main bot's help command or website page". Only the flagship is listed
-	there; the collection is presented here, as one journal with six plates.
-
-	The spin-offs' handlers are still gated to debug guilds in the Service package,
-	so a public server cannot reach their features yet. The owner has chosen to
-	present them as launched. Their cards link to their own pages; the flagship
-	remains the only install CTA on this page, because it is the only one a visitor
-	can use today with any effect.
+	The collection, presented as one journal with ten plates. Each spin-off's card links
+	to its own page, which carries its invite. The flagship is the only install CTA here.
 -->
 
 <svelte:head>
-	<title>The Collection - Ayako and its seven spin-off bots</title>
+	<title>The Collection - Ayako and its nine spin-off bots</title>
 	<meta
 		name="description"
-		content="Ayako and its seven spin-off bots - what each one does, which one you need, and how many permissions each one asks for."
+		content="Ayako and its nine spin-off bots - what each one does, which one you need, and how many permissions each one asks for."
 	/>
 	<link rel="canonical" href="https://ayakobot.com/bots" />
 </svelte:head>
@@ -46,7 +38,7 @@
 
 		<span class="label-specimen block mb-3">The Collection</span>
 		<h1 class="font-display font-semibold text-4xl sm:text-6xl text-ink leading-tight">
-			Eight bots. <span class="italic text-petal">One family.</span>
+			Ten bots. <span class="italic text-petal">One family.</span>
 		</h1>
 
 		<div class="flex justify-center mt-6" aria-hidden="true">
@@ -54,7 +46,7 @@
 		</div>
 
 		<p class="text-lg text-ink-soft leading-relaxed mt-6">
-			Ayako is the full bot. Seven parts of it also work as bots of their own. So your server can take
+			Ayako is the full bot. Nine parts of it also work as bots of their own. So your server can take
 			just the part it needs. Each bot asks only for the permissions it really uses.
 		</p>
 	</header>
@@ -365,10 +357,88 @@
 					</div>
 				</article>
 			</div>
+
+			<!-- PLATE IX - giveaways -->
+			<div use:reveal={{ delay: 0.8 }}>
+				<article
+					class="group relative flex flex-col h-full card-paper !bg-paper px-6 pt-10 pb-6 rotate-[1deg] [transition:transform_0.45s_var(--ease-organic),box-shadow_0.45s_var(--ease-organic)] hover:rotate-0 hover:translate-y-[-5px] hover:shadow-press-lg focus-within:rotate-0 focus-within:translate-y-[-5px] focus-within:shadow-press-lg"
+				>
+					<Tape angle={-4} class="-top-2.5 left-1/2 -ml-9" />
+
+					<span class="label-specimen block mb-4">Plate IX · The Parcel</span>
+
+					<div class="flex items-center gap-4 mb-3">
+						<span
+							class="w-16 h-16 shrink-0 rounded-full border-[1.6px] border-current bg-paper flex items-center justify-center rotate-[2deg]"
+							style="color: var(--gold);"
+						>
+							<FeatureIcon name="giveaways" size={40} />
+						</span>
+						<h2 class="font-display font-semibold text-2xl text-ink leading-tight">
+							{bots.giveaways.name}
+						</h2>
+					</div>
+
+					<p class="text-[1.05rem] text-ink-soft leading-relaxed">
+						Giveaways where winners claim their own prize.
+					</p>
+
+					<div class="mt-auto pt-6">
+						<div class="flex flex-wrap items-center gap-x-6 gap-y-2">
+							<a
+								href="/bots/giveaways"
+								class="btn-quiet font-display font-semibold inline-flex items-center gap-1.5"
+							>
+								See Giveaways
+								<span class="i-tabler-arrow-right w-4 h-4" aria-hidden="true"></span>
+							</a>
+						</div>
+					</div>
+				</article>
+			</div>
+
+			<!-- PLATE X - verification -->
+			<div use:reveal={{ delay: 0.9 }}>
+				<article
+					class="group relative flex flex-col h-full card-paper !bg-paper px-6 pt-10 pb-6 rotate-[-1.2deg] [transition:transform_0.45s_var(--ease-organic),box-shadow_0.45s_var(--ease-organic)] hover:rotate-0 hover:translate-y-[-5px] hover:shadow-press-lg focus-within:rotate-0 focus-within:translate-y-[-5px] focus-within:shadow-press-lg"
+				>
+					<Tape angle={5} class="-top-2.5 left-1/2 -ml-9" />
+
+					<span class="label-specimen block mb-4">Plate X · The Wicket Gate</span>
+
+					<div class="flex items-center gap-4 mb-3">
+						<span
+							class="w-16 h-16 shrink-0 rounded-full border-[1.6px] border-current bg-paper flex items-center justify-center rotate-[-2deg]"
+							style="color: var(--moss);"
+						>
+							<FeatureIcon name="gate" size={40} />
+						</span>
+						<h2 class="font-display font-semibold text-2xl text-ink leading-tight">
+							{bots.verification.name}
+						</h2>
+					</div>
+
+					<p class="text-[1.05rem] text-ink-soft leading-relaxed">
+						A role when they type the code from an image.
+					</p>
+
+					<div class="mt-auto pt-6">
+						<div class="flex flex-wrap items-center gap-x-6 gap-y-2">
+							<a
+								href="/bots/verification"
+								class="btn-quiet font-display font-semibold inline-flex items-center gap-1.5"
+							>
+								See Verification
+								<span class="i-tabler-arrow-right w-4 h-4" aria-hidden="true"></span>
+							</a>
+						</div>
+					</div>
+				</article>
+			</div>
 		</div>
 
 		<p class="annotation text-xl text-center mt-10 rotate-[-1deg]">
-			seven of these are parts of the first
+			nine of these are parts of the first
 		</p>
 	</section>
 
@@ -499,7 +569,7 @@
 				</div>
 			</li>
 
-			<li class="flex items-start gap-5 border-t border-b border-ink/15 py-6">
+			<li class="flex items-start gap-5 border-t border-ink/15 py-6">
 				<span class="font-mono text-sm text-ink-soft pt-1 shrink-0">08</span>
 				<div class="min-w-0">
 					<h3 class="font-display font-semibold text-xl text-ink leading-snug">
@@ -511,6 +581,36 @@
 						</a>. It asks for 4 permissions. Manage Messages is only for cleanup. It watches for your bump
 						bot's success message and posts a reminder when the cooldown is over. DISBOARD, Carl-bot and
 						D-ify.net come as templates. Setup lives in one settings page.
+					</p>
+				</div>
+			</li>
+
+			<li class="flex items-start gap-5 border-t border-ink/15 py-6">
+				<span class="font-mono text-sm text-ink-soft pt-1 shrink-0">09</span>
+				<div class="min-w-0">
+					<h3 class="font-display font-semibold text-xl text-ink leading-snug">
+						Do you only need giveaways?
+					</h3>
+					<p class="text-[1.02rem] text-ink-soft leading-relaxed mt-2">
+						Then you need <a href="/bots/giveaways" class="link-vine text-ink font-semibold">
+							Ayako | Giveaways
+						</a>. It asks for 3 permissions. View Channel and Send Messages post the giveaways. Manage Roles
+						only gives and removes winner roles.
+					</p>
+				</div>
+			</li>
+
+			<li class="flex items-start gap-5 border-t border-b border-ink/15 py-6">
+				<span class="font-mono text-sm text-ink-soft pt-1 shrink-0">10</span>
+				<div class="min-w-0">
+					<h3 class="font-display font-semibold text-xl text-ink leading-snug">
+						Do you only need new members to type a code from an image?
+					</h3>
+					<p class="text-[1.02rem] text-ink-soft leading-relaxed mt-2">
+						Then you need <a href="/bots/verification" class="link-vine text-ink font-semibold">
+							Ayako | Verification
+						</a>. It asks for 4 permissions. Manage Roles changes the member's roles. Kick Members is only
+						for the optional kick timer. View Channel and Send Messages let it post its "Verify" button.
 					</p>
 				</div>
 			</li>
@@ -528,8 +628,8 @@
 					Start with Ayako
 				</h2>
 				<p class="text-lg text-leaf-soft leading-relaxed max-w-xl mx-auto mt-5">
-					Ayako is the bot you can add today. The other 4 bots are coming soon. Free forever - no paid
-					plan, no credit card, no paywall.
+					All ten bots can be added today, each from its own page. Free forever: no paid plan, no credit
+					card, no paywall.
 				</p>
 
 				<div class="flex items-center justify-center gap-4 sm:gap-8 mt-9">

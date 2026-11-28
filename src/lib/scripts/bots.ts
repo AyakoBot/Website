@@ -16,6 +16,8 @@
  *   Plugins/reminders/Plugin.ts   1 permission         2048
  *   Plugins/afk/Plugin.ts         5 permissions   134302720
  *   Plugins/bumpReminders/Plugin.ts 4 permissions     11328
+ *   Plugins/giveaways/Plugin.ts   3 permissions   268438528
+ *   Plugins/verification/Plugin.ts 4 permissions  268438530
  * If any plugin's permission set changes, recompute the integer here.
  *
  * Only the root plugin's own `customBotPerms` goes into an invite; a plugin's
@@ -32,7 +34,9 @@ export type BotSlug =
 	| 'confessions'
 	| 'reminders'
 	| 'afk'
-	| 'bump-reminders';
+	| 'bump-reminders'
+	| 'giveaways'
+	| 'verification';
 
 export type Bot = {
 	slug: BotSlug;
@@ -99,5 +103,19 @@ export const bots: Record<BotSlug, Bot> = {
 		invite:
 			'https://discord.com/oauth2/authorize?client_id=1557452886869413928&permissions=11328&scope=bot',
 		cta: 'Add Bump Reminders to Discord',
+	},
+	giveaways: {
+		slug: 'giveaways',
+		name: 'Ayako | Giveaways',
+		invite:
+			'https://discord.com/oauth2/authorize?client_id=1558866000601157695&permissions=268438528&scope=bot',
+		cta: 'Add Giveaways to Discord',
+	},
+	verification: {
+		slug: 'verification',
+		name: 'Ayako | Verification',
+		invite:
+			'https://discord.com/oauth2/authorize?client_id=1564657680264601656&permissions=268438530&scope=bot',
+		cta: 'Add Verification to Discord',
 	},
 };

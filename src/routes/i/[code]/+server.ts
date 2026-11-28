@@ -24,6 +24,8 @@ const routes: Record<string, { bot: BotSlug; source: string }> = {
 	'topgg-reminders': { bot: 'reminders', source: 'top.gg' },
 	'topgg-afk': { bot: 'afk', source: 'top.gg' },
 	'topgg-bump': { bot: 'bump-reminders', source: 'top.gg' },
+	'topgg-giveaways': { bot: 'giveaways', source: 'top.gg' },
+	'topgg-verification': { bot: 'verification', source: 'top.gg' },
 	appdir: { bot: 'ayako', source: 'app-directory' },
 	'appdir-tickets': { bot: 'ticketing', source: 'app-directory' },
 	'appdir-info': { bot: 'info', source: 'app-directory' },
@@ -32,6 +34,8 @@ const routes: Record<string, { bot: BotSlug; source: string }> = {
 	'appdir-reminders': { bot: 'reminders', source: 'app-directory' },
 	'appdir-afk': { bot: 'afk', source: 'app-directory' },
 	'appdir-bump': { bot: 'bump-reminders', source: 'app-directory' },
+	'appdir-giveaways': { bot: 'giveaways', source: 'app-directory' },
+	'appdir-verification': { bot: 'verification', source: 'app-directory' },
 	embed: { bot: 'ayako', source: 'embed' },
 	'embed-tickets': { bot: 'ticketing', source: 'embed' },
 	'embed-info': { bot: 'info', source: 'embed' },
@@ -40,6 +44,8 @@ const routes: Record<string, { bot: BotSlug; source: string }> = {
 	'embed-reminders': { bot: 'reminders', source: 'embed' },
 	'embed-afk': { bot: 'afk', source: 'embed' },
 	'embed-bump': { bot: 'bump-reminders', source: 'embed' },
+	'embed-giveaways': { bot: 'giveaways', source: 'embed' },
+	'embed-verification': { bot: 'verification', source: 'embed' },
 };
 
 export const GET: RequestHandler = ({ params }) => {

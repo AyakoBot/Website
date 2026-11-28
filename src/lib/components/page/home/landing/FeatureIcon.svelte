@@ -23,7 +23,8 @@
 			| 'confession'
 			| 'reminder'
 			| 'afk'
-			| 'bump';
+			| 'bump'
+			| 'gate';
 		size?: number;
 	} = $props();
 </script>
@@ -250,5 +251,16 @@
 		<circle cx="12.3" cy="18.8" r="0.7" fill="currentColor" stroke="none" />
 		<circle cx="19.9" cy="18.2" r="0.7" fill="currentColor" stroke="none" />
 		<circle cx="9.6" cy="20" r="0.55" fill="currentColor" stroke="none" />
+	{:else if name === 'gate'}
+		<!-- garden gate between two posts: the rails bow a little, the pales stand on them, a sprig grows up the latch post -->
+		<path d="M6.3 27.4 L6.6 8.2 M25.7 27.4 L25.4 8.2" />
+		<path d="M6.6 12 C12.8 10.8 19.2 10.8 25.4 12 M6.5 22.2 C12.8 21.4 19.2 21.4 25.5 22.2" />
+		<path d="M11.4 11.3 V21.6 M16 11 V21.5 M20.6 11.3 V21.6" stroke-width="1.3" />
+		<path d="M23.2 15.6 H25.6" stroke-width="1.4" />
+		<path
+			d="M25.5 8.2 C24.1 7.1 24 5.6 24.9 4.4 C26.2 5.3 26.5 6.8 25.5 8.2 Z"
+			stroke-width="1.2"
+		/>
+		<path d="M4.6 27.5 C11.8 26.9 20.2 26.9 27.4 27.5" stroke-width="1.3" />
 	{/if}
 </svg>
