@@ -26,6 +26,10 @@ const routes: Record<string, { bot: BotSlug; source: string }> = {
 	'topgg-bump': { bot: 'bump-reminders', source: 'top.gg' },
 	'topgg-giveaways': { bot: 'giveaways', source: 'top.gg' },
 	'topgg-verification': { bot: 'verification', source: 'top.gg' },
+	'topgg-economy': { bot: 'economy', source: 'top.gg' },
+	'topgg-custom-roles': { bot: 'custom-roles', source: 'top.gg' },
+	'topgg-rp': { bot: 'rp', source: 'top.gg' },
+	'topgg-boosters': { bot: 'boosters', source: 'top.gg' },
 	appdir: { bot: 'ayako', source: 'app-directory' },
 	'appdir-tickets': { bot: 'ticketing', source: 'app-directory' },
 	'appdir-info': { bot: 'info', source: 'app-directory' },
@@ -36,6 +40,10 @@ const routes: Record<string, { bot: BotSlug; source: string }> = {
 	'appdir-bump': { bot: 'bump-reminders', source: 'app-directory' },
 	'appdir-giveaways': { bot: 'giveaways', source: 'app-directory' },
 	'appdir-verification': { bot: 'verification', source: 'app-directory' },
+	'appdir-economy': { bot: 'economy', source: 'app-directory' },
+	'appdir-custom-roles': { bot: 'custom-roles', source: 'app-directory' },
+	'appdir-rp': { bot: 'rp', source: 'app-directory' },
+	'appdir-boosters': { bot: 'boosters', source: 'app-directory' },
 	embed: { bot: 'ayako', source: 'embed' },
 	'embed-tickets': { bot: 'ticketing', source: 'embed' },
 	'embed-info': { bot: 'info', source: 'embed' },
@@ -46,6 +54,10 @@ const routes: Record<string, { bot: BotSlug; source: string }> = {
 	'embed-bump': { bot: 'bump-reminders', source: 'embed' },
 	'embed-giveaways': { bot: 'giveaways', source: 'embed' },
 	'embed-verification': { bot: 'verification', source: 'embed' },
+	'embed-economy': { bot: 'economy', source: 'embed' },
+	'embed-custom-roles': { bot: 'custom-roles', source: 'embed' },
+	'embed-rp': { bot: 'rp', source: 'embed' },
+	'embed-boosters': { bot: 'boosters', source: 'embed' },
 };
 
 export const GET: RequestHandler = ({ params }) => {

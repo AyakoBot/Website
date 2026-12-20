@@ -44,7 +44,7 @@
 
 	const specimens = [
 		{ value: '2', label: 'builders included' },
-		{ value: '13', label: 'placeholders' },
+		{ value: '15', label: 'placeholders' },
 		{ value: '4', label: 'permissions needed' },
 	];
 </script>

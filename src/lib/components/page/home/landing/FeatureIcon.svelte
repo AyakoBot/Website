@@ -24,7 +24,8 @@
 			| 'reminder'
 			| 'afk'
 			| 'bump'
-			| 'gate';
+			| 'gate'
+			| 'greenhouse';
 		size?: number;
 	} = $props();
 </script>
@@ -257,8 +258,15 @@
 		<path d="M6.6 12 C12.8 10.8 19.2 10.8 25.4 12 M6.5 22.2 C12.8 21.4 19.2 21.4 25.5 22.2" />
 		<path d="M11.4 11.3 V21.6 M16 11 V21.5 M20.6 11.3 V21.6" stroke-width="1.3" />
 		<path d="M23.2 15.6 H25.6" stroke-width="1.4" />
+		<path d="M25.5 8.2 C24.1 7.1 24 5.6 24.9 4.4 C26.2 5.3 26.5 6.8 25.5 8.2 Z" stroke-width="1.2" />
+		<path d="M4.6 27.5 C11.8 26.9 20.2 26.9 27.4 27.5" stroke-width="1.3" />
+	{:else if name === 'greenhouse'}
+		<!-- small glasshouse: pitched roof, one glazing bar, a seedling pushed on faster under the glass -->
+		<path d="M6.4 27.2 L6.2 13.6 L16.1 5.4 L25.8 13.4 L25.6 27.2" />
+		<path d="M6.2 13.6 C12.8 13 19.2 13 25.8 13.4 M16.1 5.4 V13.2" stroke-width="1.3" />
+		<path d="M16 27.2 V18.6" stroke-width="1.4" />
 		<path
-			d="M25.5 8.2 C24.1 7.1 24 5.6 24.9 4.4 C26.2 5.3 26.5 6.8 25.5 8.2 Z"
+			d="M16 22.4 C14 22.1 12.7 20.7 12.5 18.8 C14.5 19 15.8 20.4 16 22.4 Z M16 20.6 C18 20.3 19.3 18.9 19.5 17 C17.5 17.2 16.2 18.6 16 20.6 Z"
 			stroke-width="1.2"
 		/>
 		<path d="M4.6 27.5 C11.8 26.9 20.2 26.9 27.4 27.5" stroke-width="1.3" />

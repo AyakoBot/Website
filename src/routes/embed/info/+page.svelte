@@ -32,13 +32,13 @@
 			rest: 'Pick a channel and the bot works out all 47 permissions there.',
 		},
 		{
-			lead: 'One command checks 17 kinds of things.',
+			lead: 'One command checks 16 kinds of things.',
 			rest: 'User, server, channel, role, emoji, invite, webhook, AutoMod and more.',
 		},
 	];
 
 	const specimens = [
-		{ value: '17', label: 'things it checks' },
+		{ value: '16', label: 'things it checks' },
 		{ value: '47', label: 'permissions read' },
 		{ value: '4', label: 'permissions needed' },
 	];

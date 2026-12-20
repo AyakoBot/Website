@@ -13,15 +13,15 @@
 <!--
 	/bots - the family hub.
 
-	The collection, presented as one journal with ten plates. Each spin-off's card links
+	The collection, presented as one journal with fourteen plates. Each spin-off's card links
 	to its own page, which carries its invite. The flagship is the only install CTA here.
 -->
 
 <svelte:head>
-	<title>The Collection - Ayako and its nine spin-off bots</title>
+	<title>The Collection - Ayako and its thirteen spin-off bots</title>
 	<meta
 		name="description"
-		content="Ayako and its nine spin-off bots - what each one does, which one you need, and how many permissions each one asks for."
+		content="Ayako and its thirteen spin-off bots - what each one does, which one you need, and how many permissions each one asks for."
 	/>
 	<link rel="canonical" href="https://ayakobot.com/bots" />
 </svelte:head>
@@ -38,7 +38,7 @@
 
 		<span class="label-specimen block mb-3">The Collection</span>
 		<h1 class="font-display font-semibold text-4xl sm:text-6xl text-ink leading-tight">
-			Ten bots. <span class="italic text-petal">One family.</span>
+			Fourteen bots. <span class="italic text-petal">One family.</span>
 		</h1>
 
 		<div class="flex justify-center mt-6" aria-hidden="true">
@@ -46,8 +46,8 @@
 		</div>
 
 		<p class="text-lg text-ink-soft leading-relaxed mt-6">
-			Ayako is the full bot. Nine parts of it also work as bots of their own. So your server can take
-			just the part it needs. Each bot asks only for the permissions it really uses.
+			Ayako is the full bot. Thirteen parts of it also work as bots of their own. So your server can
+			take just the part it needs. Each bot asks only for the permissions it really uses.
 		</p>
 	</header>
 
@@ -435,10 +435,169 @@
 					</div>
 				</article>
 			</div>
+
+			<!-- PLATE XI - economy -->
+			<div use:reveal={{ delay: 0.1 }}>
+				<article
+					class="group relative flex flex-col h-full card-paper !bg-paper px-6 pt-10 pb-6 rotate-[1.3deg] [transition:transform_0.45s_var(--ease-organic),box-shadow_0.45s_var(--ease-organic)] hover:rotate-0 hover:translate-y-[-5px] hover:shadow-press-lg focus-within:rotate-0 focus-within:translate-y-[-5px] focus-within:shadow-press-lg"
+				>
+					<Tape angle={-3} class="-top-2.5 left-1/2 -ml-9" />
+
+					<span class="label-specimen block mb-4">Plate XI · The Coin Purse</span>
+
+					<div class="flex items-center gap-4 mb-3">
+						<span
+							class="w-16 h-16 shrink-0 rounded-full border-[1.6px] border-current bg-paper flex items-center justify-center rotate-[-2.5deg]"
+							style="color: var(--gold);"
+						>
+							<FeatureIcon name="economy" size={40} />
+						</span>
+						<h2 class="font-display font-semibold text-2xl text-ink leading-tight">
+							{bots.economy.name}
+						</h2>
+					</div>
+
+					<p class="text-[1.05rem] text-ink-soft leading-relaxed">
+						A server currency members spend on roles.
+					</p>
+
+					<div class="mt-auto pt-6">
+						<div class="flex flex-wrap items-center gap-x-6 gap-y-2">
+							<a
+								href="/bots/economy"
+								class="btn-quiet font-display font-semibold inline-flex items-center gap-1.5"
+							>
+								See Economy
+								<span class="i-tabler-arrow-right w-4 h-4" aria-hidden="true"></span>
+							</a>
+						</div>
+					</div>
+				</article>
+			</div>
+
+			<!-- PLATE XII - custom roles -->
+			<div use:reveal={{ delay: 0.2 }}>
+				<article
+					class="group relative flex flex-col h-full card-paper !bg-paper px-6 pt-10 pb-6 rotate-[-0.9deg] [transition:transform_0.45s_var(--ease-organic),box-shadow_0.45s_var(--ease-organic)] hover:rotate-0 hover:translate-y-[-5px] hover:shadow-press-lg focus-within:rotate-0 focus-within:translate-y-[-5px] focus-within:shadow-press-lg"
+				>
+					<Tape angle={4} class="-top-2.5 left-1/2 -ml-9" />
+
+					<span class="label-specimen block mb-4">Plate XII · The Name Tag</span>
+
+					<div class="flex items-center gap-4 mb-3">
+						<span
+							class="w-16 h-16 shrink-0 rounded-full border-[1.6px] border-current bg-paper flex items-center justify-center rotate-[2deg]"
+							style="color: var(--blossom);"
+						>
+							<FeatureIcon name="roles" size={40} />
+						</span>
+						<h2 class="font-display font-semibold text-2xl text-ink leading-tight">
+							{bots['custom-roles'].name}
+						</h2>
+					</div>
+
+					<p class="text-[1.05rem] text-ink-soft leading-relaxed">
+						A role that each member names and colours.
+					</p>
+
+					<div class="mt-auto pt-6">
+						<div class="flex flex-wrap items-center gap-x-6 gap-y-2">
+							<a
+								href="/bots/custom-roles"
+								class="btn-quiet font-display font-semibold inline-flex items-center gap-1.5"
+							>
+								See Custom Roles
+								<span class="i-tabler-arrow-right w-4 h-4" aria-hidden="true"></span>
+							</a>
+						</div>
+					</div>
+				</article>
+			</div>
+
+			<!-- PLATE XIII - rp -->
+			<div use:reveal={{ delay: 0.3 }}>
+				<article
+					class="group relative flex flex-col h-full card-paper !bg-paper px-6 pt-10 pb-6 rotate-[1.1deg] [transition:transform_0.45s_var(--ease-organic),box-shadow_0.45s_var(--ease-organic)] hover:rotate-0 hover:translate-y-[-5px] hover:shadow-press-lg focus-within:rotate-0 focus-within:translate-y-[-5px] focus-within:shadow-press-lg"
+				>
+					<Tape angle={-5} class="-top-2.5 left-1/2 -ml-9" />
+
+					<span class="label-specimen block mb-4">Plate XIII · The Bouquet</span>
+
+					<div class="flex items-center gap-4 mb-3">
+						<span
+							class="w-16 h-16 shrink-0 rounded-full border-[1.6px] border-current bg-paper flex items-center justify-center rotate-[-2deg]"
+							style="color: var(--petal);"
+						>
+							<FeatureIcon name="roleplay" size={40} />
+						</span>
+						<h2 class="font-display font-semibold text-2xl text-ink leading-tight">
+							{bots.rp.name}
+						</h2>
+					</div>
+
+					<p class="text-[1.05rem] text-ink-soft leading-relaxed">
+						A hug with a GIF, and buttons to hug back.
+					</p>
+
+					<div class="mt-auto pt-6">
+						<div class="flex flex-wrap items-center gap-x-6 gap-y-2">
+							<a
+								href="/bots/rp"
+								class="btn-quiet font-display font-semibold inline-flex items-center gap-1.5"
+							>
+								See RP
+								<span class="i-tabler-arrow-right w-4 h-4" aria-hidden="true"></span>
+							</a>
+						</div>
+					</div>
+				</article>
+			</div>
+
+			<!-- PLATE XIV - boosters -->
+			<div
+				class="md:col-span-2 xl:col-span-1 xl:col-start-2 flex justify-center"
+				use:reveal={{ delay: 0.1 }}
+			>
+				<article
+					class="group relative flex flex-col h-full w-full md:max-w-md xl:max-w-none card-paper !bg-paper px-6 pt-10 pb-6 rotate-[-1.3deg] [transition:transform_0.45s_var(--ease-organic),box-shadow_0.45s_var(--ease-organic)] hover:rotate-0 hover:translate-y-[-5px] hover:shadow-press-lg focus-within:rotate-0 focus-within:translate-y-[-5px] focus-within:shadow-press-lg"
+				>
+					<Tape angle={3} class="-top-2.5 left-1/2 -ml-9" />
+
+					<span class="label-specimen block mb-4">Plate XIV · The Greenhouse</span>
+
+					<div class="flex items-center gap-4 mb-3">
+						<span
+							class="w-16 h-16 shrink-0 rounded-full border-[1.6px] border-current bg-paper flex items-center justify-center rotate-[2.5deg]"
+							style="color: var(--leaf);"
+						>
+							<FeatureIcon name="greenhouse" size={40} />
+						</span>
+						<h2 class="font-display font-semibold text-2xl text-ink leading-tight">
+							{bots.boosters.name}
+						</h2>
+					</div>
+
+					<p class="text-[1.05rem] text-ink-soft leading-relaxed">
+						Roles and thanks for the members who boost.
+					</p>
+
+					<div class="mt-auto pt-6">
+						<div class="flex flex-wrap items-center gap-x-6 gap-y-2">
+							<a
+								href="/bots/boosters"
+								class="btn-quiet font-display font-semibold inline-flex items-center gap-1.5"
+							>
+								See Booster
+								<span class="i-tabler-arrow-right w-4 h-4" aria-hidden="true"></span>
+							</a>
+						</div>
+					</div>
+				</article>
+			</div>
 		</div>
 
 		<p class="annotation text-xl text-center mt-10 rotate-[-1deg]">
-			nine of these are parts of the first
+			thirteen of these are parts of the first
 		</p>
 	</section>
 
@@ -594,13 +753,13 @@
 					<p class="text-[1.02rem] text-ink-soft leading-relaxed mt-2">
 						Then you need <a href="/bots/giveaways" class="link-vine text-ink font-semibold">
 							Ayako | Giveaways
-						</a>. It asks for 3 permissions. View Channel and Send Messages post the giveaways. Manage Roles
-						only gives and removes winner roles.
+						</a>. It asks for 3 permissions. View Channel and Send Messages post the giveaways. Manage
+						Roles only gives and removes winner roles.
 					</p>
 				</div>
 			</li>
 
-			<li class="flex items-start gap-5 border-t border-b border-ink/15 py-6">
+			<li class="flex items-start gap-5 border-t border-ink/15 py-6">
 				<span class="font-mono text-sm text-ink-soft pt-1 shrink-0">10</span>
 				<div class="min-w-0">
 					<h3 class="font-display font-semibold text-xl text-ink leading-snug">
@@ -611,6 +770,68 @@
 							Ayako | Verification
 						</a>. It asks for 4 permissions. Manage Roles changes the member's roles. Kick Members is only
 						for the optional kick timer. View Channel and Send Messages let it post its "Verify" button.
+					</p>
+				</div>
+			</li>
+
+			<li class="flex items-start gap-5 border-t border-ink/15 py-6">
+				<span class="font-mono text-sm text-ink-soft pt-1 shrink-0">11</span>
+				<div class="min-w-0">
+					<h3 class="font-display font-semibold text-xl text-ink leading-snug">
+						Do you only need a server currency and a role shop?
+					</h3>
+					<p class="text-[1.02rem] text-ink-soft leading-relaxed mt-2">
+						Then you need <a href="/bots/economy" class="link-vine text-ink font-semibold"
+							>Ayako | Economy</a
+						>. It asks for 4 permissions, and Manage Roles lets it give members the roles they buy. View
+						Channel and Send Messages let it post messages with buy buttons. Embed Links lets those
+						messages show a design saved with /embed-builder.
+					</p>
+				</div>
+			</li>
+
+			<li class="flex items-start gap-5 border-t border-ink/15 py-6">
+				<span class="font-mono text-sm text-ink-soft pt-1 shrink-0">12</span>
+				<div class="min-w-0">
+					<h3 class="font-display font-semibold text-xl text-ink leading-snug">
+						Do you only need members to make their own roles?
+					</h3>
+					<p class="text-[1.02rem] text-ink-soft leading-relaxed mt-2">
+						Then you need <a href="/bots/custom-roles" class="link-vine text-ink font-semibold"
+							>Ayako | Custom Roles</a
+						>. Of its 4 permissions, Manage Roles lets it create and change each member’s role. View
+						Channel lets it see messages and reactions, so it can delete the roles of members who go
+						quiet. Send Messages and Embed Links are basic message permissions.
+					</p>
+				</div>
+			</li>
+
+			<li class="flex items-start gap-5 border-t border-ink/15 py-6">
+				<span class="font-mono text-sm text-ink-soft pt-1 shrink-0">13</span>
+				<div class="min-w-0">
+					<h3 class="font-display font-semibold text-xl text-ink leading-snug">
+						Do you only need roleplay actions such as hugs and pats?
+					</h3>
+					<p class="text-[1.02rem] text-ink-soft leading-relaxed mt-2">
+						Then you need <a href="/bots/rp" class="link-vine text-ink font-semibold">Ayako | RP</a>. It
+						asks for 6 permissions, and 3 of them let it post actions in a channel. The other 3 serve
+						actions sent as a chat message, such as "h!hug". Actions sent this way also need the main
+						Ayako bot in your server.
+					</p>
+				</div>
+			</li>
+
+			<li class="flex items-start gap-5 border-t border-b border-ink/15 py-6">
+				<span class="font-mono text-sm text-ink-soft pt-1 shrink-0">14</span>
+				<div class="min-w-0">
+					<h3 class="font-display font-semibold text-xl text-ink leading-snug">
+						Do you only need roles and messages for your server boosters?
+					</h3>
+					<p class="text-[1.02rem] text-ink-soft leading-relaxed mt-2">
+						Then you need <a href="/bots/boosters" class="link-vine text-ink font-semibold"
+							>Ayako | Booster</a
+						>. It asks for 4 permissions. Manage Roles lets it give and remove Booster roles. View
+						Channel, Send Messages and Embed Links let the bot post its messages.
 					</p>
 				</div>
 			</li>
@@ -628,8 +849,8 @@
 					Start with Ayako
 				</h2>
 				<p class="text-lg text-leaf-soft leading-relaxed max-w-xl mx-auto mt-5">
-					All ten bots can be added today, each from its own page. Free forever: no paid plan, no credit
-					card, no paywall.
+					All fourteen bots can be added today, each from its own page. Free forever: no paid plan, no
+					credit card, no paywall.
 				</p>
 
 				<div class="flex items-center justify-center gap-4 sm:gap-8 mt-9">

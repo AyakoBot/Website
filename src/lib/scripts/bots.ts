@@ -18,6 +18,10 @@
  *   Plugins/bumpReminders/Plugin.ts 4 permissions     11328
  *   Plugins/giveaways/Plugin.ts   3 permissions   268438528
  *   Plugins/verification/Plugin.ts 4 permissions  268438530
+ *   Plugins/economy/Plugin.ts     4 permissions   268454912
+ *   Plugins/customRoles/Plugin.ts 4 permissions   268454912
+ *   Plugins/rp/Plugin.ts          6 permissions       93248
+ *   Plugins/boosters/Plugin.ts    4 permissions   268454912
  * If any plugin's permission set changes, recompute the integer here.
  *
  * Only the root plugin's own `customBotPerms` goes into an invite; a plugin's
@@ -36,7 +40,11 @@ export type BotSlug =
 	| 'afk'
 	| 'bump-reminders'
 	| 'giveaways'
-	| 'verification';
+	| 'verification'
+	| 'economy'
+	| 'custom-roles'
+	| 'rp'
+	| 'boosters';
 
 export type Bot = {
 	slug: BotSlug;
@@ -117,5 +125,34 @@ export const bots: Record<BotSlug, Bot> = {
 		invite:
 			'https://discord.com/oauth2/authorize?client_id=1564657680264601656&permissions=268438530&scope=bot',
 		cta: 'Add Verification to Discord',
+	},
+	economy: {
+		slug: 'economy',
+		name: 'Ayako | Economy',
+		invite:
+			'https://discord.com/oauth2/authorize?client_id=1548690887884931102&permissions=268454912&scope=bot',
+		cta: 'Add Economy to Discord',
+	},
+	'custom-roles': {
+		slug: 'custom-roles',
+		name: 'Ayako | Custom Roles',
+		invite:
+			'https://discord.com/oauth2/authorize?client_id=1548692420357783593&permissions=268454912&scope=bot',
+		cta: 'Add Custom Roles to Discord',
+	},
+	rp: {
+		slug: 'rp',
+		name: 'Ayako | RP',
+		invite:
+			'https://discord.com/oauth2/authorize?client_id=1567700519068237834&permissions=93248&scope=bot',
+		cta: 'Add RP to Discord',
+	},
+	// The Discord application is named in the singular, although the plugin is "Boosters".
+	boosters: {
+		slug: 'boosters',
+		name: 'Ayako | Booster',
+		invite:
+			'https://discord.com/oauth2/authorize?client_id=1577298021216157826&permissions=268454912&scope=bot',
+		cta: 'Add Booster to Discord',
 	},
 };

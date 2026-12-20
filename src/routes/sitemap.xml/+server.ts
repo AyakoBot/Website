@@ -19,7 +19,7 @@ export const GET = () =>
 </url>
 <url>
   <loc>https://ayakobot.com/bots</loc>
-  <lastmod>2026-08-29T00:00:00+00:00</lastmod>
+  <lastmod>2026-12-10T00:00:00+00:00</lastmod>
   <priority>0.90</priority>
 </url>
 <url>
@@ -65,6 +65,26 @@ export const GET = () =>
 <url>
   <loc>https://ayakobot.com/bots/verification</loc>
   <lastmod>2026-11-01T00:00:00+00:00</lastmod>
+  <priority>0.80</priority>
+</url>
+<url>
+  <loc>https://ayakobot.com/bots/economy</loc>
+  <lastmod>2026-12-10T00:00:00+00:00</lastmod>
+  <priority>0.80</priority>
+</url>
+<url>
+  <loc>https://ayakobot.com/bots/custom-roles</loc>
+  <lastmod>2026-12-10T00:00:00+00:00</lastmod>
+  <priority>0.80</priority>
+</url>
+<url>
+  <loc>https://ayakobot.com/bots/rp</loc>
+  <lastmod>2026-12-10T00:00:00+00:00</lastmod>
+  <priority>0.80</priority>
+</url>
+<url>
+  <loc>https://ayakobot.com/bots/boosters</loc>
+  <lastmod>2026-12-10T00:00:00+00:00</lastmod>
   <priority>0.80</priority>
 </url>
 <url>
