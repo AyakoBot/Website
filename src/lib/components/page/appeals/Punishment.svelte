@@ -1,16 +1,15 @@
 <script lang="ts">
-	import { page } from '$app/state';
+	import type { Punishment } from '$lib/appeals';
 	import Tape from '$lib/components/design/Tape.svelte';
 	import Timestamp from '$lib/components/generic/Timestamp.svelte';
 	import { reveal } from '$lib/scripts/util/reveal';
-	import type { Returned as GETPunishments } from '@ayako/server/src/routes/v1/@me/punishments/+server.ts';
 
 	const {
 		p,
 		showAppealButton = false,
 		showStatusButton = false,
 	}: {
-		p: GETPunishments[number];
+		p: Punishment;
 		showAppealButton?: boolean;
 		showStatusButton?: boolean;
 	} = $props();
@@ -27,7 +26,7 @@
 		<div class="flex flex-col gap-5">
 			<div>
 				<span class="label-specimen block mb-1">Reason:</span>
-				<p class="text-ink leading-relaxed">{p.reason}</p>
+				<p class="text-ink leading-relaxed">{p.reason ?? 'No reason provided'}</p>
 			</div>
 
 			<div class="h-px w-full bg-ink/15" aria-hidden="true"></div>
@@ -36,20 +35,22 @@
 				<div>
 					<span class="label-specimen block mb-1.5">Date:</span>
 					<div class="flex flex-col items-start gap-1 font-mono text-sm text-ink">
-						<Timestamp time={p.id} type="f" />
-						<span class="flex flex-row items-center">(<Timestamp time={p.id} type="R" />)</span>
+						<Timestamp time={Date.parse(p.startedAt)} type="f" />
+						<span class="flex flex-row items-center"
+							>(<Timestamp time={Date.parse(p.startedAt)} type="R" />)</span
+						>
 					</div>
 				</div>
 
 				<div>
 					<span class="label-specimen block mb-1.5">Channel:</span>
-					<span class="code">#{p.channel.name}</span>
+					<span class="code">{p.channel.name ? '#' + p.channel.name : 'Unavailable'}</span>
 				</div>
 
 				{#if showAppealButton || showStatusButton}
 					<a
 						class="{showStatusButton ? 'btn-ink' : 'btn-petal'} !px-5 !py-2 text-base self-end"
-						href="/guilds/{page.params.guildId}/appeals/{p.id}/{showStatusButton ? 'status' : 'appeal'}"
+						href="/guilds/{p.guildId}/appeals/{p.id}/{showStatusButton ? 'status' : 'appeal'}"
 					>
 						{showStatusButton ? 'Status' : 'Appeal'}
 					</a>

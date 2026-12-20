@@ -5,9 +5,9 @@
 	import Punishment from '$lib/components/page/appeals/Punishment.svelte';
 	import Question from '$lib/components/page/appeals/Question.svelte';
 	import { reveal } from '$lib/scripts/util/reveal';
-	import type { PageServerData } from './$types';
+	import type { PageProps } from './$types';
 
-	const { data }: { data: PageServerData } = $props();
+	const { data, form }: PageProps = $props();
 	let submitted = $state(false);
 </script>
 
@@ -28,7 +28,7 @@
 		</ul>
 	</section>
 
-	{#if !('message' in data) && data.questions}
+	{#if data.appeal}
 		<div class="max-w-2xl mx-auto" use:reveal={{ delay: 0.15 }}>
 			<form
 				class="relative card-paper !bg-paper px-6 sm:px-10 pt-12 pb-10 flex flex-col gap-10 rotate-[0.4deg]"
@@ -38,25 +38,32 @@
 					submitted = true;
 
 					return async ({ update }) => {
-						await update();
-						submitted = false;
+						try {
+							await update();
+						} finally {
+							submitted = false;
+						}
 					};
 				}}
 			>
 				<Tape angle={3} class="-top-2.5 left-1/2 -ml-9" />
 
-				{#each data.questions as question, i (i)}
-					{#if i}
-						<div class="flex justify-center" aria-hidden="true">
-							<Flourish width={170} color="var(--ink-faint)" />
-						</div>
-					{/if}
+				{#key data.punishment.id + ':' + data.appeal.revision + ':' + data.appeal.draftRevision}
+					<input type="hidden" name="draftRevision" value={data.appeal.draftRevision} />
+					<input type="hidden" name="revision" value={data.appeal.revision} />
+					{#each data.appeal.questions as question, i (question.id)}
+						{#if i}
+							<div class="flex justify-center" aria-hidden="true">
+								<Flourish width={170} color="var(--ink-faint)" />
+							</div>
+						{/if}
 
-					<div class="flex flex-col items-center gap-2 pb-3">
-						<span class="label-specimen">Q{String(i + 1).padStart(2, '0')}</span>
-						<Question q={question} />
-					</div>
-				{/each}
+						<div class="flex flex-col items-center gap-2 pb-3">
+							<span class="label-specimen">Q{String(i + 1).padStart(2, '0')}</span>
+							<Question q={question} answer={data.appeal?.answers?.[question.id]} />
+						</div>
+					{/each}
+				{/key}
 
 				<div class="flex justify-center" aria-hidden="true">
 					<Flourish width={170} color="var(--ink-faint)" />
@@ -82,7 +89,19 @@
 					members of the server you appeal to.
 				</div>
 
-				<button class="btn-petal self-center" disabled={submitted}>
+				{#if form?.message}
+					<p role="alert" class="text-petal text-center">
+						{form.message}
+						{#if form.reload}
+							<a
+								href="/guilds/{data.punishment.guildId}/appeals/{data.punishment.id}/appeal"
+								data-sveltekit-reload
+								class="underline">Reload form</a
+							>
+						{/if}
+					</p>
+				{/if}
+				<button class="btn-petal self-center" disabled={submitted || form?.reload}>
 					{#if submitted}
 						Loading...
 					{:else}
@@ -98,7 +117,7 @@
 				<img src="/emotes/AyakoCry.webp" alt="Ayako crying" width="96" height="96" loading="lazy" />
 			</div>
 			<span class="font-display font-semibold text-2xl text-ink max-w-xl">
-				No Punishment, enabled Appeal-Settings, or enabled Appeal-Questions found
+				Appeals are unavailable for this case.
 			</span>
 			<span class="annotation text-xl">there is nothing to appeal here</span>
 			<div class="flex justify-center" aria-hidden="true">

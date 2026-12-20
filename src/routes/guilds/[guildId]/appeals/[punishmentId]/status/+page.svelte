@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Timestamp from '$lib/components/generic/Timestamp.svelte';
 	import { page } from '$app/state';
 	import Flourish from '$lib/components/design/Flourish.svelte';
 	import { reveal } from '$lib/scripts/util/reveal';
@@ -32,13 +33,21 @@
 		</div>
 
 		<div class="max-w-xl text-ink-soft leading-relaxed" use:reveal={{ delay: 0.2 }}>
-			{#if data.status === 'pending'}
+			{#if data.status === 'draft'}
+				Your appeal has not been submitted.
+				<a
+					class="underline"
+					href="/guilds/{page.params.guildId}/appeals/{page.params.punishmentId}/appeal"
+					>Continue your appeal</a
+				>
+				<br />
+			{:else if data.status === 'pending'}
 				Your punishment appeal is pending. Please wait for a staff member to review it. <br />
 				<br />
 				Please do not contact Ayako Support about this appeal as we do not have any information about it.
 				<br />
 			{:else if data.status === 'accepted'}
-				Your punishment appeal has been accepted and your punishment has been deleted. <br />
+				Your punishment appeal has been accepted. <br />
 				Please notify server staff about possible limitations on your account.<br />
 				<br />
 			{:else if data.status === 'rejected'}
@@ -46,7 +55,12 @@
 				You may not re-appeal this punishment unless the appeal is deleted by a staff member.<br />
 				<br />
 			{/if}
-			The circumstances of your punishment are between you and the staff member who issued it.
+			{#if data.reason}
+				<p class="mt-4 whitespace-pre-wrap break-words">{data.reason}</p>
+			{/if}
+			{#if data.decidedAt}
+				<div class="mt-4">Decided <Timestamp time={Date.parse(data.decidedAt)} type="f" /></div>
+			{/if}
 		</div>
 
 		<div use:reveal={{ delay: 0.3 }}>

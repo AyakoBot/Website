@@ -1,16 +1,17 @@
 <script lang="ts">
-	import type { Returned as GETAppealQuestions } from '@ayako/server/src/routes/v1/guilds/[guildId]/settings/appeal-questions/+server.ts';
-
-	const { q }: { q: GETAppealQuestions[number] } = $props();
+	import type { Question } from '$lib/appeals';
+	const { q, name, value }: { q: Question; name: string; value: string } = $props();
 </script>
 
 <input
-	type="number"
-	name={String(q.id)}
+	type="text"
+	inputmode="decimal"
+	{name}
+	{value}
+	aria-label={q.question}
 	required={q.required}
-	max={Number.MAX_SAFE_INTEGER}
-	min={Number.MIN_SAFE_INTEGER}
+	pattern="[\+\-]?(?:[0-9]+\.?[0-9]*|\.[0-9]+)"
+	title="Enter a decimal number using a full stop."
 	class="input-paper w-full text-center font-mono"
-	placeholder="Type a Number"
-	onwheel={(e) => (e.target as HTMLInputElement)?.blur()}
+	placeholder="Enter a number"
 />

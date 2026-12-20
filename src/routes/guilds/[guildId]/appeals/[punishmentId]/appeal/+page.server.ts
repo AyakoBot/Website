@@ -1,54 +1,54 @@
-import { PUBLIC_API } from '$env/static/public';
-import { redirect } from '@sveltejs/kit';
+import { error, fail, redirect } from '@sveltejs/kit';
+import { submission, submissionResult, type AppealForm, type Punishment } from '$lib/appeals';
+import { readAppeal, appealRequest, routes } from '$lib/server/appeals';
 import type { Actions, PageServerLoad } from './$types';
-import type { Returned as GETPunishment } from '@ayako/server/src/routes/v1/punishments/[punishmentId]/+server.ts';
-import type { Returned as GETQuestions } from '@ayako/server/src/routes/v1/guilds/[guildId]/settings/appeal-questions/+server.ts';
+
+const statusUrl = (params: { guildId: string; punishmentId: string }) =>
+	'/guilds/' + params.guildId + '/appeals/' + params.punishmentId + '/status';
 
 export const load: PageServerLoad = async (event) => {
-	const punishment = await event
-		.fetch(`${PUBLIC_API}/punishments/${event.params.punishmentId}`, {
-			headers: { Authorization: `Bearer ${event.cookies.get('discord-token')}` },
-		})
-		.then((r) => (!r.ok ? undefined : (r.json() as Promise<GETPunishment>)));
-	if (!punishment) throw redirect(307, '/login');
-
-	const questions = await event
-		.fetch(`${PUBLIC_API}/guilds/${event.params.guildId}/settings/appeal-questions`, {
-			headers: { Authorization: `Bearer ${event.cookies.get('discord-token')}` },
-		})
-		.then((r) => (!r.ok ? undefined : (r.json() as Promise<GETQuestions>)));
-
-	if (punishment.appealed) {
-		throw redirect(
-			307,
-			`/guilds/${event.params.guildId}/appeals/${event.params.punishmentId}/status`,
-		);
-	}
-
-	return { punishment, questions };
+	event.setHeaders({ 'cache-control': 'private, no-store' });
+	const paths = routes(event.params);
+	const punishment = await readAppeal<Punishment>(event, paths.detail);
+	if (punishment.guildId !== event.params.guildId) error(404, 'This case is unavailable.');
+	if (punishment.appealed) redirect(303, statusUrl(event.params));
+	const appeal = punishment.canAppeal
+		? await readAppeal<AppealForm>(event, paths.questions, statusUrl(event.params))
+		: null;
+	return { punishment, appeal };
 };
 
 export const actions = {
 	appeal: async (event) => {
-		const formData = await event.request.formData();
-		const formJSON: { [key: string]: string } = {};
-		formData.forEach((val, k) => (formJSON[k] = val.toString()));
-		console.log(formJSON);
-
-		const res = await event.fetch(`${PUBLIC_API}/punishments/${event.params.punishmentId}/appeal`, {
-			headers: {
-				'Content-Type': 'application/json',
-				Authorization: `Bearer ${event.cookies.get('discord-token')}`,
-			},
-			method: 'POST',
-			body: JSON.stringify(formJSON),
-		});
-
-		if (res.status === 403) throw redirect(307, '/login');
-		if (!res.ok) return await res.json().then((r) => r.message);
-		throw redirect(
-			308,
-			`/guilds/${event.params.guildId}/appeals/${event.params.punishmentId}/status`,
-		);
+		const path = routes(event.params).submit;
+		const body = submission(await event.request.formData());
+		if (!body) return fail(400, { message: 'Please reload the form and try again.', reload: true });
+		const response = await appealRequest(event, path, body);
+		const conflict = response.status === 409 ? await response.json().catch(() => null) : null;
+		switch (submissionResult(response.status, conflict?.code)) {
+			case 'status':
+				redirect(303, statusUrl(event.params));
+			case 'draftChanged':
+				return fail(409, {
+					message:
+						'Your saved draft has changed. Reload the form to review the latest answers before submitting.',
+					reload: true,
+				});
+			case 'reload':
+				return fail(409, {
+					message: 'The questions have changed. Reload the form before submitting.',
+					reload: true,
+				});
+			case 'invalid':
+				return fail(400, {
+					message: 'Check the required answers, numbers and choices, then try again.',
+					reload: false,
+				});
+			default:
+				return fail(503, {
+					message: 'We could not confirm submission. Please try again.',
+					reload: false,
+				});
+		}
 	},
 } satisfies Actions;

@@ -1,5 +1,3 @@
-import type { StoredPunishmentTypes } from '@prisma/client';
-
 export type SearchBarDispatch = {
 	query: { query: string; option: string | undefined };
 	type: { query: string; option: string | undefined };
@@ -13,17 +11,7 @@ export enum ArtType {
 	all = 'all',
 }
 
-export type AppealPunishment = {
-	appealed: boolean;
-	type: StoredPunishmentTypes;
-	reason: string;
-	id: number;
-	channel: {
-		name: string;
-		id: string;
-	};
-	duration?: number;
-};
+export type { Punishment as AppealPunishment } from '../appeals';
 
 export type TopGGReview = {
 	id: string;
