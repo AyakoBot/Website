@@ -6,19 +6,9 @@
 	const name = Cookies.get('discord-username');
 	const pfp = decodeURIComponent(Cookies.get('discord-avatar') ?? '');
 
-	const logout = () => {
-		const basicCookieOptions: Parameters<typeof Cookies.remove>[1] = {
-			path: '/',
-			domain: '.ayakobot.com',
-			sameSite: 'strict',
-			httpOnly: false,
-			secure: true,
-		};
-
-		Cookies.remove('discord-token', basicCookieOptions);
-		Cookies.remove('discord-id', basicCookieOptions);
-		Cookies.remove('discord-username', basicCookieOptions);
-		Cookies.remove('discord-avatar', basicCookieOptions);
+	// Scripts cannot remove the httpOnly token, so the server does.
+	const logout = async () => {
+		await fetch('/login?/logout', { method: 'POST', body: new FormData() }).catch(() => null);
 
 		window.location.reload();
 	};

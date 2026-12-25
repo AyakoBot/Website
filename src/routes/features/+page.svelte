@@ -101,7 +101,6 @@
 				'Discord AutoMod integration',
 				'Auto-punish ladder',
 				'Vote-to-punish',
-				'Command cooldowns',
 			],
 		},
 		{
@@ -235,7 +234,7 @@
 					desc: 'Fun little commands for when chat gets quiet.',
 				},
 			],
-			more: ['hug', 'pat', 'kiss', 'cuddle', 'bonk', 'boop', '…and dozens more'],
+			more: ['Command cooldowns', 'hug', 'pat', 'kiss', 'cuddle', 'bonk', 'boop', '…and dozens more'],
 		},
 		{
 			id: 'logging',
@@ -312,7 +311,7 @@
 					desc: 'Run Ayako as your own bot - with your name and your avatar.',
 				},
 				{
-					name: '44 settings categories',
+					name: '50+ settings categories',
 					desc: 'Change every setting right inside Discord with /settings.',
 				},
 				{
@@ -332,7 +331,7 @@
 		{ value: '30+', label: 'Slash Commands' },
 		{ value: '80+', label: 'Roleplay Actions' },
 		{ value: '18', label: 'Log Categories' },
-		{ value: '44', label: 'Setting Groups' },
+		{ value: '50+', label: 'Setting Groups' },
 	];
 </script>
 

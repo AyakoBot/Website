@@ -1,6 +1,5 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { PUBLIC_ID } from '$env/static/public';
 	import Flourish from '$lib/components/design/Flourish.svelte';
 	import Tape from '$lib/components/design/Tape.svelte';
 	import Loading from '$lib/components/generic/Loading.svelte';
@@ -60,18 +59,13 @@
 			<h1 class="font-display font-semibold text-3xl sm:text-4xl text-ink mb-2">Sign the Guestbook</h1>
 			<p class="annotation text-xl mb-7 rotate-[-1deg]">log in with your Discord account</p>
 
-			<div class="flex justify-center mb-7">
-				<Switch bind:checked title="Join Support Server" name="Join Support Server" />
-			</div>
+			<form method="POST" action="?/login">
+				<div class="flex justify-center mb-7">
+					<Switch bind:checked title="Join Support Server" name="Join Support Server" />
+				</div>
 
-			<a
-				href="https://discord.com/oauth2/authorize?client_id={PUBLIC_ID}&response_type=code&redirect_uri={encodeURIComponent(
-					`https://ayakobot.com/login`,
-				)}&scope=identify+guilds{checked ? '+guilds.join' : ''}"
-				class="btn-petal text-xl"
-			>
-				Log-In with Discord
-			</a>
+				<button class="btn-petal text-xl">Log-In with Discord</button>
+			</form>
 
 			<div class="flex justify-center mt-9" aria-hidden="true">
 				<Flourish width={170} color="var(--ink-faint)" />

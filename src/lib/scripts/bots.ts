@@ -22,6 +22,17 @@
  *   Plugins/customRoles/Plugin.ts 4 permissions   268454912
  *   Plugins/rp/Plugin.ts          6 permissions       93248
  *   Plugins/boosters/Plugin.ts    4 permissions   268454912
+ *   Plugins/leveling/Plugin.ts   10 permissions 281750123400272
+ *   Plugins/voiceHubs/Plugin.ts  13 permissions    334507792
+ *   Plugins/suggestions/Plugin.ts 4 permissions      150528
+ *   Plugins/autoResponder/Plugin.ts and Plugins/autoReact/Plugin.ts, one bot,
+ *   the union of both sets        7 permissions 274878254144
+ *   Plugins/sticky/Plugin.ts      9 permissions 275147484224
+ *   Plugins/logging/Plugin.ts     7 permissions      101552
+ *   Plugins/separators/Plugin.ts  4 permissions 275146345472
+ * The last seven are the integers the Service side gave on 2026-12-24. They match
+ * the `customBotPerms` in the source it handed over that day, which no commit held
+ * yet. Its test of these sets on a bot without Administrator was still open then.
  * If any plugin's permission set changes, recompute the integer here.
  *
  * Only the root plugin's own `customBotPerms` goes into an invite; a plugin's
@@ -44,7 +55,14 @@ export type BotSlug =
 	| 'economy'
 	| 'custom-roles'
 	| 'rp'
-	| 'boosters';
+	| 'boosters'
+	| 'leveling'
+	| 'voice-hubs'
+	| 'suggestions'
+	| 'auto-responder'
+	| 'sticky'
+	| 'logging'
+	| 'category-roles';
 
 export type Bot = {
 	slug: BotSlug;
@@ -154,5 +172,58 @@ export const bots: Record<BotSlug, Bot> = {
 		invite:
 			'https://discord.com/oauth2/authorize?client_id=1577298021216157826&permissions=268454912&scope=bot',
 		cta: 'Add Booster to Discord',
+	},
+	// The Discord application uses the British spelling, the plugin and the slug do not.
+	leveling: {
+		slug: 'leveling',
+		name: 'Ayako | Levelling',
+		invite:
+			'https://discord.com/oauth2/authorize?client_id=1585672764998549517&permissions=281750123400272&scope=bot',
+		cta: 'Add Levelling to Discord',
+	},
+	'voice-hubs': {
+		slug: 'voice-hubs',
+		name: 'Ayako | Voice Hubs',
+		invite:
+			'https://discord.com/oauth2/authorize?client_id=1585673213063467130&permissions=334507792&scope=bot',
+		cta: 'Add Voice Hubs to Discord',
+	},
+	suggestions: {
+		slug: 'suggestions',
+		name: 'Ayako | Suggestions',
+		invite:
+			'https://discord.com/oauth2/authorize?client_id=1585673484590391318&permissions=150528&scope=bot',
+		cta: 'Add Suggestions to Discord',
+	},
+	// One bot for two plugins, Auto Responder and Auto React.
+	'auto-responder': {
+		slug: 'auto-responder',
+		name: 'Ayako | Auto Responder & React',
+		invite:
+			'https://discord.com/oauth2/authorize?client_id=1585673777830826069&permissions=274878254144&scope=bot',
+		cta: 'Add Auto Responder & React to Discord',
+	},
+	sticky: {
+		slug: 'sticky',
+		name: 'Ayako | Sticky',
+		invite:
+			'https://discord.com/oauth2/authorize?client_id=1585674214407544976&permissions=275147484224&scope=bot',
+		cta: 'Add Sticky to Discord',
+	},
+	// The Discord application is named "Logs", although the plugin is "Logging".
+	logging: {
+		slug: 'logging',
+		name: 'Ayako | Logs',
+		invite:
+			'https://discord.com/oauth2/authorize?client_id=1585674653370683487&permissions=101552&scope=bot',
+		cta: 'Add Logs to Discord',
+	},
+	// The plugin behind this bot is "separators": it does role separators and nothing else.
+	'category-roles': {
+		slug: 'category-roles',
+		name: 'Ayako | Category Roles',
+		invite:
+			'https://discord.com/oauth2/authorize?client_id=1585675003129634826&permissions=275146345472&scope=bot',
+		cta: 'Add Category Roles to Discord',
 	},
 };

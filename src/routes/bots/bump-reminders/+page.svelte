@@ -141,7 +141,7 @@
 		},
 		{
 			q: 'Can I have reminders for more than one bump bot?',
-			a: 'Yes. Each entry watches one bump bot, and a server can add several, so DISBOARD and Carl-bot can each have their own settings. An entry that is switched on cannot be deleted; switch it off first. Everything is deleted when the bot leaves the server.',
+			a: 'Yes, a server can add several entries, and each entry watches one bump bot. DISBOARD and Carl-bot can each have their own settings. To delete an entry, switch it off first. If the bot leaves the server, your entries stay stored and are there again when you add it back. Before you remove the bot, delete any entry you do not want stored.',
 		},
 	];
 </script>

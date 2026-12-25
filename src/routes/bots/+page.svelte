@@ -13,15 +13,15 @@
 <!--
 	/bots - the family hub.
 
-	The collection, presented as one journal with fourteen plates. Each spin-off's card links
+	The collection, presented as one journal with twenty-one plates. Each spin-off's card links
 	to its own page, which carries its invite. The flagship is the only install CTA here.
 -->
 
 <svelte:head>
-	<title>The Collection - Ayako and its thirteen spin-off bots</title>
+	<title>The Collection - Ayako and its twenty spin-off bots</title>
 	<meta
 		name="description"
-		content="Ayako and its thirteen spin-off bots - what each one does, which one you need, and how many permissions each one asks for."
+		content="Ayako and its twenty spin-off bots - what each one does, which one you need, and how many permissions each one asks for."
 	/>
 	<link rel="canonical" href="https://ayakobot.com/bots" />
 </svelte:head>
@@ -38,7 +38,7 @@
 
 		<span class="label-specimen block mb-3">The Collection</span>
 		<h1 class="font-display font-semibold text-4xl sm:text-6xl text-ink leading-tight">
-			Fourteen bots. <span class="italic text-petal">One family.</span>
+			Twenty-one bots. <span class="italic text-petal">One family.</span>
 		</h1>
 
 		<div class="flex justify-center mt-6" aria-hidden="true">
@@ -46,8 +46,8 @@
 		</div>
 
 		<p class="text-lg text-ink-soft leading-relaxed mt-6">
-			Ayako is the full bot. Thirteen parts of it also work as bots of their own. So your server can
-			take just the part it needs. Each bot asks only for the permissions it really uses.
+			Ayako is the full bot. Twenty parts of it also work as bots of their own. So your server can take
+			just the part it needs. Each bot asks only for the permissions it really uses.
 		</p>
 	</header>
 
@@ -554,12 +554,9 @@
 			</div>
 
 			<!-- PLATE XIV - boosters -->
-			<div
-				class="md:col-span-2 xl:col-span-1 xl:col-start-2 flex justify-center"
-				use:reveal={{ delay: 0.1 }}
-			>
+			<div use:reveal={{ delay: 0.1 }}>
 				<article
-					class="group relative flex flex-col h-full w-full md:max-w-md xl:max-w-none card-paper !bg-paper px-6 pt-10 pb-6 rotate-[-1.3deg] [transition:transform_0.45s_var(--ease-organic),box-shadow_0.45s_var(--ease-organic)] hover:rotate-0 hover:translate-y-[-5px] hover:shadow-press-lg focus-within:rotate-0 focus-within:translate-y-[-5px] focus-within:shadow-press-lg"
+					class="group relative flex flex-col h-full card-paper !bg-paper px-6 pt-10 pb-6 rotate-[-1.3deg] [transition:transform_0.45s_var(--ease-organic),box-shadow_0.45s_var(--ease-organic)] hover:rotate-0 hover:translate-y-[-5px] hover:shadow-press-lg focus-within:rotate-0 focus-within:translate-y-[-5px] focus-within:shadow-press-lg"
 				>
 					<Tape angle={3} class="-top-2.5 left-1/2 -ml-9" />
 
@@ -594,10 +591,282 @@
 					</div>
 				</article>
 			</div>
+			<!-- PLATE XV - leveling -->
+			<div use:reveal={{ delay: 0.2 }}>
+				<article
+					class="group relative flex flex-col h-full card-paper !bg-paper px-6 pt-10 pb-6 rotate-[-1.1deg] [transition:transform_0.45s_var(--ease-organic),box-shadow_0.45s_var(--ease-organic)] hover:rotate-0 hover:translate-y-[-5px] hover:shadow-press-lg focus-within:rotate-0 focus-within:translate-y-[-5px] focus-within:shadow-press-lg"
+				>
+					<Tape angle={5} class="-top-2.5 left-1/2 -ml-9" />
+
+					<span class="label-specimen block mb-4">Plate XV · The Terrace</span>
+
+					<div class="flex items-center gap-4 mb-3">
+						<span
+							class="w-16 h-16 shrink-0 rounded-full border-[1.6px] border-current bg-paper flex items-center justify-center rotate-[2deg]"
+							style="color: var(--gold);"
+						>
+							<FeatureIcon name="leveling" size={40} />
+						</span>
+						<h2 class="font-display font-semibold text-2xl text-ink leading-tight">
+							{bots.leveling.name}
+						</h2>
+					</div>
+
+					<p class="text-[1.05rem] text-ink-soft leading-relaxed">
+						XP, levels and roles for members who chat.
+					</p>
+
+					<div class="mt-auto pt-6">
+						<div class="flex flex-wrap items-center gap-x-6 gap-y-2">
+							<a
+								href="/bots/leveling"
+								class="btn-quiet font-display font-semibold inline-flex items-center gap-1.5"
+							>
+								See Levelling
+								<span class="i-tabler-arrow-right w-4 h-4" aria-hidden="true"></span>
+							</a>
+						</div>
+					</div>
+				</article>
+			</div>
+
+			<!-- PLATE XVI - voice hubs -->
+			<div use:reveal={{ delay: 0.3 }}>
+				<article
+					class="group relative flex flex-col h-full card-paper !bg-paper px-6 pt-10 pb-6 rotate-[1.3deg] [transition:transform_0.45s_var(--ease-organic),box-shadow_0.45s_var(--ease-organic)] hover:rotate-0 hover:translate-y-[-5px] hover:shadow-press-lg focus-within:rotate-0 focus-within:translate-y-[-5px] focus-within:shadow-press-lg"
+				>
+					<Tape angle={-3} class="-top-2.5 left-1/2 -ml-9" />
+
+					<span class="label-specimen block mb-4">Plate XVI · The Dovecote</span>
+
+					<div class="flex items-center gap-4 mb-3">
+						<span
+							class="w-16 h-16 shrink-0 rounded-full border-[1.6px] border-current bg-paper flex items-center justify-center rotate-[-2deg]"
+							style="color: var(--moss);"
+						>
+							<FeatureIcon name="relay" size={40} />
+						</span>
+						<h2 class="font-display font-semibold text-2xl text-ink leading-tight">
+							{bots['voice-hubs'].name}
+						</h2>
+					</div>
+
+					<p class="text-[1.05rem] text-ink-soft leading-relaxed">
+						A voice channel for each member who joins the hub.
+					</p>
+
+					<div class="mt-auto pt-6">
+						<div class="flex flex-wrap items-center gap-x-6 gap-y-2">
+							<a
+								href="/bots/voice-hubs"
+								class="btn-quiet font-display font-semibold inline-flex items-center gap-1.5"
+							>
+								See Voice Hubs
+								<span class="i-tabler-arrow-right w-4 h-4" aria-hidden="true"></span>
+							</a>
+						</div>
+					</div>
+				</article>
+			</div>
+
+			<!-- PLATE XVII - suggestions -->
+			<div use:reveal={{ delay: 0.1 }}>
+				<article
+					class="group relative flex flex-col h-full card-paper !bg-paper px-6 pt-10 pb-6 rotate-[-0.9deg] [transition:transform_0.45s_var(--ease-organic),box-shadow_0.45s_var(--ease-organic)] hover:rotate-0 hover:translate-y-[-5px] hover:shadow-press-lg focus-within:rotate-0 focus-within:translate-y-[-5px] focus-within:shadow-press-lg"
+				>
+					<Tape angle={4} class="-top-2.5 left-1/2 -ml-9" />
+
+					<span class="label-specimen block mb-4">Plate XVII · The Wishing Well</span>
+
+					<div class="flex items-center gap-4 mb-3">
+						<span
+							class="w-16 h-16 shrink-0 rounded-full border-[1.6px] border-current bg-paper flex items-center justify-center rotate-[2.5deg]"
+							style="color: var(--petal);"
+						>
+							<FeatureIcon name="suggestions" size={40} />
+						</span>
+						<h2 class="font-display font-semibold text-2xl text-ink leading-tight">
+							{bots.suggestions.name}
+						</h2>
+					</div>
+
+					<p class="text-[1.05rem] text-ink-soft leading-relaxed">
+						Member ideas with votes and a verdict.
+					</p>
+
+					<div class="mt-auto pt-6">
+						<div class="flex flex-wrap items-center gap-x-6 gap-y-2">
+							<a
+								href="/bots/suggestions"
+								class="btn-quiet font-display font-semibold inline-flex items-center gap-1.5"
+							>
+								See Suggestions
+								<span class="i-tabler-arrow-right w-4 h-4" aria-hidden="true"></span>
+							</a>
+						</div>
+					</div>
+				</article>
+			</div>
+
+			<!-- PLATE XVIII - auto responder -->
+			<div use:reveal={{ delay: 0.2 }}>
+				<article
+					class="group relative flex flex-col h-full card-paper !bg-paper px-6 pt-10 pb-6 rotate-[1.1deg] [transition:transform_0.45s_var(--ease-organic),box-shadow_0.45s_var(--ease-organic)] hover:rotate-0 hover:translate-y-[-5px] hover:shadow-press-lg focus-within:rotate-0 focus-within:translate-y-[-5px] focus-within:shadow-press-lg"
+				>
+					<Tape angle={-5} class="-top-2.5 left-1/2 -ml-9" />
+
+					<span class="label-specimen block mb-4">Plate XVIII · The Wind Chime</span>
+
+					<div class="flex items-center gap-4 mb-3">
+						<span
+							class="w-16 h-16 shrink-0 rounded-full border-[1.6px] border-current bg-paper flex items-center justify-center rotate-[-2.5deg]"
+							style="color: var(--blossom);"
+						>
+							<FeatureIcon name="utility" size={40} />
+						</span>
+						<h2 class="font-display font-semibold text-2xl text-ink leading-tight">
+							{bots['auto-responder'].name}
+						</h2>
+					</div>
+
+					<p class="text-[1.05rem] text-ink-soft leading-relaxed">
+						Replies and reactions for the words you pick.
+					</p>
+
+					<div class="mt-auto pt-6">
+						<div class="flex flex-wrap items-center gap-x-6 gap-y-2">
+							<a
+								href="/bots/auto-responder"
+								class="btn-quiet font-display font-semibold inline-flex items-center gap-1.5"
+							>
+								See Auto Responder &amp; React
+								<span class="i-tabler-arrow-right w-4 h-4" aria-hidden="true"></span>
+							</a>
+						</div>
+					</div>
+				</article>
+			</div>
+
+			<!-- PLATE XIX - sticky -->
+			<div use:reveal={{ delay: 0.3 }}>
+				<article
+					class="group relative flex flex-col h-full card-paper !bg-paper px-6 pt-10 pb-6 rotate-[-1.3deg] [transition:transform_0.45s_var(--ease-organic),box-shadow_0.45s_var(--ease-organic)] hover:rotate-0 hover:translate-y-[-5px] hover:shadow-press-lg focus-within:rotate-0 focus-within:translate-y-[-5px] focus-within:shadow-press-lg"
+				>
+					<Tape angle={3} class="-top-2.5 left-1/2 -ml-9" />
+
+					<span class="label-specimen block mb-4">Plate XIX · The Ivy Wall</span>
+
+					<div class="flex items-center gap-4 mb-3">
+						<span
+							class="w-16 h-16 shrink-0 rounded-full border-[1.6px] border-current bg-paper flex items-center justify-center rotate-[2deg]"
+							style="color: var(--leaf);"
+						>
+							<FeatureIcon name="power" size={40} />
+						</span>
+						<h2 class="font-display font-semibold text-2xl text-ink leading-tight">
+							{bots.sticky.name}
+						</h2>
+					</div>
+
+					<p class="text-[1.05rem] text-ink-soft leading-relaxed">
+						Roles that return on rejoin and messages that stay at the bottom.
+					</p>
+
+					<div class="mt-auto pt-6">
+						<div class="flex flex-wrap items-center gap-x-6 gap-y-2">
+							<a
+								href="/bots/sticky"
+								class="btn-quiet font-display font-semibold inline-flex items-center gap-1.5"
+							>
+								See Sticky
+								<span class="i-tabler-arrow-right w-4 h-4" aria-hidden="true"></span>
+							</a>
+						</div>
+					</div>
+				</article>
+			</div>
+
+			<!-- PLATE XX - logging -->
+			<div class="xl:relative xl:left-[calc(50%+0.875rem)]" use:reveal={{ delay: 0.1 }}>
+				<article
+					class="group relative flex flex-col h-full card-paper !bg-paper px-6 pt-10 pb-6 rotate-[0.9deg] [transition:transform_0.45s_var(--ease-organic),box-shadow_0.45s_var(--ease-organic)] hover:rotate-0 hover:translate-y-[-5px] hover:shadow-press-lg focus-within:rotate-0 focus-within:translate-y-[-5px] focus-within:shadow-press-lg"
+				>
+					<Tape angle={-4} class="-top-2.5 left-1/2 -ml-9" />
+
+					<span class="label-specimen block mb-4">Plate XX · The Log Pile</span>
+
+					<div class="flex items-center gap-4 mb-3">
+						<span
+							class="w-16 h-16 shrink-0 rounded-full border-[1.6px] border-current bg-paper flex items-center justify-center rotate-[-2.5deg]"
+							style="color: var(--moss);"
+						>
+							<FeatureIcon name="logging" size={40} />
+						</span>
+						<h2 class="font-display font-semibold text-2xl text-ink leading-tight">
+							{bots.logging.name}
+						</h2>
+					</div>
+
+					<p class="text-[1.05rem] text-ink-soft leading-relaxed">
+						Server events, logged in the channels you choose.
+					</p>
+
+					<div class="mt-auto pt-6">
+						<div class="flex flex-wrap items-center gap-x-6 gap-y-2">
+							<a
+								href="/bots/logging"
+								class="btn-quiet font-display font-semibold inline-flex items-center gap-1.5"
+							>
+								See Logs
+								<span class="i-tabler-arrow-right w-4 h-4" aria-hidden="true"></span>
+							</a>
+						</div>
+					</div>
+				</article>
+			</div>
+
+			<!-- PLATE XXI - category roles -->
+			<div class="xl:relative xl:left-[calc(50%+0.875rem)]" use:reveal={{ delay: 0.2 }}>
+				<article
+					class="group relative flex flex-col h-full card-paper !bg-paper px-6 pt-10 pb-6 rotate-[-1.1deg] [transition:transform_0.45s_var(--ease-organic),box-shadow_0.45s_var(--ease-organic)] hover:rotate-0 hover:translate-y-[-5px] hover:shadow-press-lg focus-within:rotate-0 focus-within:translate-y-[-5px] focus-within:shadow-press-lg"
+				>
+					<Tape angle={5} class="-top-2.5 left-1/2 -ml-9" />
+
+					<span class="label-specimen block mb-4">Plate XXI · The Flower Beds</span>
+
+					<div class="flex items-center gap-4 mb-3">
+						<span
+							class="w-16 h-16 shrink-0 rounded-full border-[1.6px] border-current bg-paper flex items-center justify-center rotate-[2deg]"
+							style="color: var(--gold);"
+						>
+							<FeatureIcon name="roles" size={40} />
+						</span>
+						<h2 class="font-display font-semibold text-2xl text-ink leading-tight">
+							{bots['category-roles'].name}
+						</h2>
+					</div>
+
+					<p class="text-[1.05rem] text-ink-soft leading-relaxed">
+						Divider roles that keep role lists readable.
+					</p>
+
+					<div class="mt-auto pt-6">
+						<div class="flex flex-wrap items-center gap-x-6 gap-y-2">
+							<a
+								href="/bots/category-roles"
+								class="btn-quiet font-display font-semibold inline-flex items-center gap-1.5"
+							>
+								See Category Roles
+								<span class="i-tabler-arrow-right w-4 h-4" aria-hidden="true"></span>
+							</a>
+						</div>
+					</div>
+				</article>
+			</div>
 		</div>
 
 		<p class="annotation text-xl text-center mt-10 rotate-[-1deg]">
-			thirteen of these are parts of the first
+			twenty of these are parts of the first
 		</p>
 	</section>
 
@@ -821,7 +1090,7 @@
 				</div>
 			</li>
 
-			<li class="flex items-start gap-5 border-t border-b border-ink/15 py-6">
+			<li class="flex items-start gap-5 border-t border-ink/15 py-6">
 				<span class="font-mono text-sm text-ink-soft pt-1 shrink-0">14</span>
 				<div class="min-w-0">
 					<h3 class="font-display font-semibold text-xl text-ink leading-snug">
@@ -832,6 +1101,113 @@
 							>Ayako | Booster</a
 						>. It asks for 4 permissions. Manage Roles lets it give and remove Booster roles. View
 						Channel, Send Messages and Embed Links let the bot post its messages.
+					</p>
+				</div>
+			</li>
+			<li class="flex items-start gap-5 border-t border-ink/15 py-6">
+				<span class="font-mono text-sm text-ink-soft pt-1 shrink-0">15</span>
+				<div class="min-w-0">
+					<h3 class="font-display font-semibold text-xl text-ink leading-snug">
+						Do you only need levels and roles for active members?
+					</h3>
+					<p class="text-[1.02rem] text-ink-soft leading-relaxed mt-2">
+						Then you need <a href="/bots/leveling" class="link-vine text-ink font-semibold"
+							>{bots.leveling.name}</a
+						>. It asks for 10 permissions. Manage Roles lets it give and remove level roles. The other
+						nine let it see channels and show level-ups as messages, reactions or a voice channel status.
+					</p>
+				</div>
+			</li>
+
+			<li class="flex items-start gap-5 border-t border-ink/15 py-6">
+				<span class="font-mono text-sm text-ink-soft pt-1 shrink-0">16</span>
+				<div class="min-w-0">
+					<h3 class="font-display font-semibold text-xl text-ink leading-snug">
+						Do you only need voice channels that members make themselves?
+					</h3>
+					<p class="text-[1.02rem] text-ink-soft leading-relaxed mt-2">
+						Then you need <a href="/bots/voice-hubs" class="link-vine text-ink font-semibold"
+							>{bots['voice-hubs'].name}</a
+						>. It asks for 13 permissions. Manage Channels and Manage Roles let it create the channels and
+						set who can use them. Most of the others are handed on to channel owners.
+					</p>
+				</div>
+			</li>
+
+			<li class="flex items-start gap-5 border-t border-ink/15 py-6">
+				<span class="font-mono text-sm text-ink-soft pt-1 shrink-0">17</span>
+				<div class="min-w-0">
+					<h3 class="font-display font-semibold text-xl text-ink leading-snug">
+						Do you only need a place for member suggestions?
+					</h3>
+					<p class="text-[1.02rem] text-ink-soft leading-relaxed mt-2">
+						Then you need <a href="/bots/suggestions" class="link-vine text-ink font-semibold"
+							>{bots.suggestions.name}</a
+						>. It asks for 4 permissions. View Channel and Send Messages let it post ideas in the channel
+						you pick. Mention Everyone lets it ping the roles you pick. Embed Links is only used for posts
+						with a design from another Ayako bot.
+					</p>
+				</div>
+			</li>
+
+			<li class="flex items-start gap-5 border-t border-ink/15 py-6">
+				<span class="font-mono text-sm text-ink-soft pt-1 shrink-0">18</span>
+				<div class="min-w-0">
+					<h3 class="font-display font-semibold text-xl text-ink leading-snug">
+						Do you only need automatic replies or reactions to certain words?
+					</h3>
+					<p class="text-[1.02rem] text-ink-soft leading-relaxed mt-2">
+						Then you need <a href="/bots/auto-responder" class="link-vine text-ink font-semibold"
+							>{bots['auto-responder'].name}</a
+						>. It asks for 7 permissions. Send Messages, Send Messages in Threads and Embed Links post
+						replies, while Add Reactions and Use External Emojis add reactions. Both need View Channel to
+						see messages and Read Message History to answer them.
+					</p>
+				</div>
+			</li>
+
+			<li class="flex items-start gap-5 border-t border-ink/15 py-6">
+				<span class="font-mono text-sm text-ink-soft pt-1 shrink-0">19</span>
+				<div class="min-w-0">
+					<h3 class="font-display font-semibold text-xl text-ink leading-snug">
+						Do you only need sticky roles or sticky messages?
+					</h3>
+					<p class="text-[1.02rem] text-ink-soft leading-relaxed mt-2">
+						Then you need <a href="/bots/sticky" class="link-vine text-ink font-semibold"
+							>{bots.sticky.name}</a
+						>. It asks for 9 permissions. Manage Roles lets it give roles back, and Manage Messages lets
+						it replace the stuck message. The others let it post that message and put channel bans back.
+					</p>
+				</div>
+			</li>
+
+			<li class="flex items-start gap-5 border-t border-ink/15 py-6">
+				<span class="font-mono text-sm text-ink-soft pt-1 shrink-0">20</span>
+				<div class="min-w-0">
+					<h3 class="font-display font-semibold text-xl text-ink leading-snug">
+						Do you only need a log of what happens in your server?
+					</h3>
+					<p class="text-[1.02rem] text-ink-soft leading-relaxed mt-2">
+						Then you need <a href="/bots/logging" class="link-vine text-ink font-semibold"
+							>{bots.logging.name}</a
+						>. It asks for 7 permissions. Manage Server, Manage Channels and View Audit Log give it events
+						and names that Discord otherwise holds back. The others let it see your channels, read polls
+						and post entries with files.
+					</p>
+				</div>
+			</li>
+
+			<li class="flex items-start gap-5 border-t border-b border-ink/15 py-6">
+				<span class="font-mono text-sm text-ink-soft pt-1 shrink-0">21</span>
+				<div class="min-w-0">
+					<h3 class="font-display font-semibold text-xl text-ink leading-snug">
+						Do you only need headings that split your role list into groups?
+					</h3>
+					<p class="text-[1.02rem] text-ink-soft leading-relaxed mt-2">
+						Then you need <a href="/bots/category-roles" class="link-vine text-ink font-semibold"
+							>{bots['category-roles'].name}</a
+						>. It asks for 4 permissions. Manage Roles lets it give and remove the heading roles, called
+						dividers. The other 3 let it post a progress message in a channel or a public thread.
 					</p>
 				</div>
 			</li>
@@ -849,7 +1225,7 @@
 					Start with Ayako
 				</h2>
 				<p class="text-lg text-leaf-soft leading-relaxed max-w-xl mx-auto mt-5">
-					All fourteen bots can be added today, each from its own page. Free forever: no paid plan, no
+					All twenty-one bots can be added today, each from its own page. Free forever: no paid plan, no
 					credit card, no paywall.
 				</p>
 

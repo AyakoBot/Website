@@ -220,7 +220,7 @@
 		},
 		{
 			q: 'What does the bot keep about a confession?',
-			a: 'The text and a per-server pseudonym, and in Hidden mode also the author. In Anonymous mode no Discord user ID is kept. Everything the bot stores for your server is deleted when the bot leaves it.',
+			a: 'The text and a per-server pseudonym, and in Hidden mode also the author. In Anonymous mode no Discord user ID is kept. The stored data stays when the bot leaves your server and is there again if you add it back. No command or button deletes all confessions at once, and none deletes the settings you chose for the bot. The privacy policy explains how to ask what is held about you and request its removal.',
 		},
 	];
 </script>
@@ -333,8 +333,8 @@
 			/>
 		</div>
 		<figcaption class="text-[0.95rem] text-ink-soft leading-relaxed mt-5 px-1">
-			One saved design, posted as its own post in a forum channel, with a reply under it. The design
-			is the server’s own, and the bot adds the buttons underneath.
+			One saved design, posted as its own post in a forum channel, with a reply under it. The design is
+			the server’s own, and the bot adds the buttons underneath.
 		</figcaption>
 	</figure>
 </section>

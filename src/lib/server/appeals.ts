@@ -25,7 +25,8 @@ export async function appealRequest(
 			body: body ? JSON.stringify(body) : undefined,
 		})
 		.catch(() => new Response(null, { status: 503 }));
-	if (response.status === 401 || response.status === 403) redirect(303, '/login');
+	// The cookies outlive a token the API refuses, and /login skips itself while they are there.
+	if (response.status === 401 || response.status === 403) redirect(303, '/login?refused');
 	if (response.status === 404) error(404, 'This case is unavailable.');
 	return response;
 }
