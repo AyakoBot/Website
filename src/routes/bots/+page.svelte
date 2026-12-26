@@ -769,7 +769,7 @@
 					</div>
 
 					<p class="text-[1.05rem] text-ink-soft leading-relaxed">
-						Roles that return on rejoin and messages that stay at the bottom.
+						Roles and permission overrides that return on rejoin, and messages that stay at the bottom.
 					</p>
 
 					<div class="mt-auto pt-6">
@@ -1170,13 +1170,14 @@
 				<span class="font-mono text-sm text-ink-soft pt-1 shrink-0">19</span>
 				<div class="min-w-0">
 					<h3 class="font-display font-semibold text-xl text-ink leading-snug">
-						Do you only need sticky roles or sticky messages?
+						Do you only need sticky roles, permissions or messages?
 					</h3>
 					<p class="text-[1.02rem] text-ink-soft leading-relaxed mt-2">
 						Then you need <a href="/bots/sticky" class="link-vine text-ink font-semibold"
 							>{bots.sticky.name}</a
-						>. It asks for 9 permissions. Manage Roles lets it give roles back, and Manage Messages lets
-						it replace the stuck message. The others let it post that message and put channel bans back.
+						>. It asks for 9 permissions. Manage Roles lets it give roles back and reapply a member’s
+						permission overrides on channels. The others let it keep a message at the bottom and put
+						channel bans back.
 					</p>
 				</div>
 			</li>

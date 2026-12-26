@@ -30,7 +30,7 @@
 	const points = [
 		{
 			lead: 'Deleted and edited messages.',
-			rest: 'The log shows deleted text from a copy kept for up to 7 days.',
+			rest: 'The log shows deleted text from a temporary copy.',
 		},
 		{ lead: 'Names and reasons.', rest: 'Added when Discord’s audit log reports them.' },
 		{ lead: 'You choose what is logged.', rest: 'An event with no channel is left out.' },

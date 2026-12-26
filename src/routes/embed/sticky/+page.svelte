@@ -30,12 +30,12 @@
 	const points = [
 		{ lead: 'Sticky roles.', rest: 'Give back every role, or only the ones you pick.' },
 		{
-			lead: 'Sticky messages.',
-			rest: 'Posted again at the bottom after 60 seconds without a new message.',
+			lead: 'Sticky permissions.',
+			rest: 'Permission overrides on channels come back. By default, that means channel bans.',
 		},
 		{
-			lead: 'Channel bans that return.',
-			rest: 'A member shut out of a channel stays out after rejoining.',
+			lead: 'Sticky messages.',
+			rest: 'Posted again at the bottom after 60 seconds without a new message.',
 		},
 	];
 
@@ -47,8 +47,8 @@
 
 	const noteLines = [
 		{ token: 'Roles', reading: 'given back on rejoin' },
+		{ token: 'Overrides', reading: 'reapplied on rejoin' },
 		{ token: 'Messages', reading: 'kept at the bottom of a channel' },
-		{ token: 'Channel bans', reading: 'put back on rejoin' },
 	];
 </script>
 
@@ -65,11 +65,13 @@
 		<div class="main">
 			<span class="eyebrow label-specimen rise block">PLATE XIX · THE IVY WALL</span>
 
-			<h1 class="headline rise font-display font-semibold mt-2">Roles and messages that stick</h1>
+			<h1 class="headline rise font-display font-semibold mt-2">
+				Roles, permissions and messages that stick
+			</h1>
 
 			<p class="lede soft rise d1 mt-3">
-				The bot gives members their roles back when they rejoin. It can also keep a message at the
-				bottom of a channel.
+				The bot gives rejoining members their roles and channel permission overrides back. It can also
+				keep a message at the bottom of a channel.
 			</p>
 
 			<ul class="rise d2 flex flex-col gap-2 mt-4">

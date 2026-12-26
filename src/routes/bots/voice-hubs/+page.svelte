@@ -93,7 +93,7 @@
 		{
 			name: 'Category',
 			reading:
-				'The channel category where new voice channels are made. They do not copy its permissions, so a hidden category does not hide them.',
+				'The channel category where new voice channels are made. They copy none of its permissions, so a hidden or staff-only category does not hide them. A locked or listen-only category does not lock or silence them either.',
 		},
 		{
 			name: 'Delete Time',
@@ -176,22 +176,22 @@
 	/** Figure 5 · The Orchard Ladder. */
 	const figure5 = [
 		'In Discord, choose or create a voice channel for the hub and a category for the new channels.',
-		'The invite asks for 13 permissions, and two of them are worth checking. The bot needs Connect in the server. It also needs Move Members, in the server or in the hub channel. Connect lets it enter voice channels, and Move Members lets it move people between them. If either is missing, it makes no channels. If the hub channel or category is private, give the bot access to it.',
+		'Keep the 13 permissions from the invite switched on for the bot’s role. A channel or category can still take some of them away. In the hub channel, the bot needs View Channel and Move Members. In the category, give it View Channel, Manage Channels and Connect. If @everyone is denied one of these in either place, allow it for the bot’s role there. Move Members lets the bot move people, and Connect lets it enter voice channels. Without Move Members in the hub channel, joining the hub makes no channel. Without Connect in the category, a hub with "Private" on makes none either.',
 		'Run the command /settings automation voice-hubs. You need Manage Server, Discord’s permission for changing server settings. Press "Create new". This adds a hub and opens a setup guide.',
 		'Pick your "Hub Channel" and "Category". The hub cannot be switched on without them.',
 		'Check "Private" and "Delete Time". By default, new channels are locked and empty ones are deleted after 1 hour.',
-		'Set the hub to "Enabled". It is off until you do.',
+		'Set the hub to "Enabled". It is off until you do. Then join the hub once as a test. If no channel appears, the bot tells you nothing. Check its permissions in the hub channel and the category first.',
 	];
 
 	/** FAQ. Every answer traceable to the ledger in ads/copy/voice-hubs.md. */
 	const faq = [
 		{
 			q: 'Why does it ask for 13 permissions?',
-			a: 'Manage Channels lets the bot create, change and delete the voice channels. Discord also uses Manage Roles for channel permissions, which the bot sets on each new channel. It gives and removes no server roles. Move Members and Connect let it put a member into their new channel. View Channel lets it see your channels, and Send Messages lets it post the control panel. The bot does not use the remaining 7 itself. It hands them to each owner for their own channel. Discord only allows that if the bot has them too. Speak, Video, Use Voice Activity and Priority Speaker are for the owner’s own voice and video. Manage Messages lets owners delete messages in the channel’s chat. Mute Members and Deafen Members work on people who are in the channel. The bot itself mutes and deafens nobody. It has no permission to ban, kick or time out anyone.',
+			a: 'Manage Channels lets the bot create, change and delete the voice channels. Discord also uses Manage Roles for channel permissions, which the bot sets on each new channel. It gives and removes no server roles. Move Members and Connect let it put a member into their new channel. View Channel lets it see your channels, and Send Messages lets it post the control panel. The bot does not use the remaining 7 itself. It hands them to each owner for their own channel. Discord only allows that if the bot has them too. If your category takes one of them away from the bot, it cannot hand that one to owners there. Speak, Video, Use Voice Activity and Priority Speaker are for the owner’s own voice and video. Manage Messages lets owners delete messages in the channel’s chat. Mute Members and Deafen Members work on people who are in the channel. The bot itself mutes and deafens nobody. It has no permission to ban, kick or time out anyone.',
 		},
 		{
 			q: 'Who can see and join a locked channel?',
-			a: 'The bot copies no permissions from the category, so a hidden category does not hide the channel. Any member whose roles include View Channel can see it. The owner can join, and so can members they add in the control panel. Discord lets server administrators past the lock too. The hub’s lists still decide whether administrators get a channel of their own. If you want new channels open to other members, switch "Private" off for that hub. Channels that already exist keep their lock until the owner unlocks them.',
+			a: 'The bot copies no permissions from the category, so a hidden or staff-only category does not hide the channel. Any member whose roles include View Channel can see it. The owner can join, and so can members they add in the control panel. Discord lets server administrators past the lock too. The hub’s lists still decide whether administrators get a channel of their own. If you want new channels open to other members, switch "Private" off for that hub. Channels that already exist keep their lock until the owner unlocks them.',
 		},
 		{
 			q: 'Can the bot delete a channel while people are talking?',

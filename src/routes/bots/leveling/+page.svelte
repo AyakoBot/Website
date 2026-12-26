@@ -20,8 +20,9 @@
 	 * ads/tools/build_bot_pages.py. Change the copy there and build again.
 	 *
 	 * NOT claimed anywhere here, see section 2 of the copy pack:
-	 *   - The web leaderboard
-	 *   - Global XP and the global leaderboard
+	 *   - What the web leaderboard page shows
+	 *   - An opt-out from global XP, or a way to remove a total
+	 *   - Where the message copies are hosted, whether they are encrypted, and who can read them
 	 *   - Currency rewards in Level-up Rules
 	 *   - Perk rewards in Level-up Rules
 	 *   - XP for votes
@@ -61,9 +62,9 @@
 		},
 		{
 			icon: 'utility',
-			title: 'You decide what earns XP',
+			title: 'XP rules for your server',
 			body:
-				'You can raise or lower XP by channel and by role. You can also choose channels where messages earn nothing.',
+				'You can raise or lower XP by channel and by role. You can also choose channels where messages earn none of your server’s XP.',
 		},
 	];
 
@@ -77,12 +78,12 @@
 		{
 			title: 'The message is checked',
 			body:
-				'Messages that your settings rule out earn no XP. The same goes for a message more than 90% similar to the last one the bot checked from that member.',
+				'Messages that your settings rule out earn no XP in your server. The same goes for a message more than 90% similar to the last one the bot checked from that member.',
 		},
 		{
 			title: 'XP is added',
 			body:
-				'The bot picks a random amount from the XP range you set. It applies any multipliers, which raise or lower XP, and adds the result to the member’s total.',
+				'The bot picks a random amount from the XP range you set. It applies any multipliers, which raise or lower XP, and adds the result to the member’s total in your server.',
 		},
 		{
 			title: 'The member reaches a level',
@@ -103,7 +104,7 @@
 		{
 			name: 'XP Curve',
 			reading:
-				'"Polynomial". The curve sets how much XP each level takes. "Preview XP Curve" draws all six in one chart.',
+				'"Polynomial". The curve sets how much XP each level takes. "Preview XP Curve" draws two charts of all six, for levels 0 to 200 and levels 1 to 20.',
 		},
 		{
 			name: 'Role Reward Mode',
@@ -125,22 +126,22 @@
 		{
 			title: 'Multipliers',
 			body:
-				'A multiplier raises or lowers the XP a member earns. The one for the whole server is in /settings leveling basic. For single channels, use /settings leveling multi-channels. For roles, use /settings leveling multi-roles. A message that can earn XP always gives at least 1 XP, even with a multiplier of 0. To stop XP from messages in a channel, add it to the "Denied Channels" list in /settings leveling basic. This minimum does not apply to messages that the list blocks.',
+				'A multiplier raises or lowers the XP a member earns. The one for the whole server is in /settings leveling basic. For single channels, use /settings leveling multi-channels. For roles, use /settings leveling multi-roles. A message that can earn XP always gives at least 1 XP, even with a multiplier of 0. To stop your server’s XP from messages in a channel, use the "Denied Channels" list in /settings leveling basic. This minimum does not apply to messages that the list blocks.',
 		},
 		{
 			title: 'Rule Channels',
 			body:
-				'Messages in these channels earn XP only when they meet every rule you set. There are 18 rules: a minimum and a maximum for each of nine counts. Three of them are attachments, characters and words. Links and emotes are two more. The other four count mentions: of users, of channels, of roles and all together. You set the rules in /settings leveling rule-channels.',
+				'Messages in these channels earn XP only when they meet every rule you set. There are 18 rules: a minimum and a maximum for each of nine counts. Three of them are attachments, characters and words. Links and emotes are two more. The other four count mentions: of users, of channels, of roles and all together. You set the rules in /settings leveling rule-channels. For all other channels, you can set "Minimum Words" in /settings leveling basic. Messages with fewer words then earn no XP.',
 		},
 		{
 			title: 'Allowed and denied channels',
 			body:
-				'Messages in "Denied Channels" earn no XP. If you fill in "Allowed Channels", messages earn XP only there. These two channel lists do not apply to "Allowed Members" or to members with one of the "Allowed Roles". Rule Channels still apply to them. All of these lists are in /settings leveling basic.',
+				'Messages in "Denied Channels" earn no XP in your server, and global XP still counts there. If you fill in "Allowed Channels", messages earn XP only there. These two channel lists do not apply to "Allowed Members" or to members with one of the "Allowed Roles". Rule Channels still apply to them. All of these lists are in /settings leveling basic.',
 		},
 		{
 			title: 'Time in voice',
 			body:
-				'Voice XP is counted once a minute. Muted members earn nothing by default. Deafened members never earn. It makes no difference whether members did it themselves or a moderator did. Nobody earns in the AFK channel, where Discord moves idle members.',
+				'Voice XP is counted once a minute. Muted members earn nothing by default. Deafened members never earn. It makes no difference whether members did it themselves or a moderator did. Nobody earns in the AFK channel, where Discord moves idle members. By default, a channel needs at least 2 members who can earn.',
 		},
 	];
 
@@ -149,7 +150,7 @@
 		{
 			title: 'Ranks and leaderboards',
 			body:
-				'/rank server shows a member’s level, XP and position. /leaderboard server lists up to 30 members. /rank channel and /leaderboard channel count only the XP earned in one channel. Only the person who runs them sees the reply.',
+				'/rank server shows a member’s level, XP and position. /leaderboard server lists up to 30 members. /rank channel and /leaderboard channel count only the XP earned in one channel. /rank global and /leaderboard global use global XP, and the leaderboard lists members from all servers. Only the person who runs them sees the reply. The reply to /leaderboard server also links to ayakobot.com. The data behind your server’s leaderboard is public. Anyone with your server’s ID can read it on the web without signing in. Each entry holds a user ID, a name and an avatar, with level and XP. No setting makes this list private, and it stays readable while "Enabled" is off. Resetting the whole server empties it.',
 		},
 		{
 			title: 'Level-up Rules',
@@ -164,7 +165,7 @@
 		{
 			title: 'Setting and resetting levels',
 			body:
-				'Staff with the Manage Server permission can set the XP or level of one member. They can also do it for everyone with a role. The bot then updates the level roles. You can reset one member, everyone with a role or the whole server. A reset deletes the XP earned in your server. It also takes away roles from the "Level Roles" list that are set for level 1 or higher. The bot asks you to confirm within 30 seconds.',
+				'Staff with the Manage Server permission can set the XP or level of one member. They can also do it for everyone with a role. The bot then updates the level roles. You can reset one member, everyone with a role or the whole server. A reset deletes the XP earned in your server and leaves global XP in place. It also takes away roles from the "Level Roles" list that are set for level 1 or higher. The bot asks you to confirm within 30 seconds.',
 		},
 	];
 
@@ -185,20 +186,20 @@
 			a: 'View Channel, Send Messages and Embed Links let the bot post level-up messages. Send Messages in Threads lets it do so in threads. Manage Roles lets it give and remove level roles. The other five are for "Add Reactions", a choice under "Level-up Mode" in /settings leveling basic. With it, the bot reacts to the message that brought the member to a new level. Add Reactions and Read Message History let it react to a message. Use External Emojis lets it react with custom emoji, and its default ones are custom. A level-up from voice XP has no message to react to. The bot shows it in the voice channel’s status, which needs Set Voice Channel Status. Discord also requires Manage Channels if a bot sets that status without being in the voice channel. This bot never joins voice channels, so it needs both. Level-up messages can mention only the member who levelled up. The bot has no permission to ban, kick or time out anyone.',
 		},
 		{
-			q: 'Can members earn XP by spamming?',
-			a: 'By default, 60 seconds must pass between messages that earn XP. A message more than 90% similar to the last one the bot checked from that member earns nothing. You can also set "Minimum Words" in /settings leveling basic. Messages with fewer words than that number then earn no XP. Rule Channels ignore this setting and follow their own rules, which can include a word minimum.',
+			q: 'What is global XP, and can I turn it off?',
+			a: 'Global XP is one total for each member across servers, separate from the XP in your server. A message adds 10 to 20 global XP, at most once every 60 seconds. Voice time adds none. Global XP gives no roles and no level-up messages. It counts in every server where an Ayako bot receives messages, with or without this bot. All these servers share the total and the 60 seconds. No setting turns global XP off. It also counts while "Enabled" is off in /settings leveling basic, and in "Denied Channels". Only a channel that no Ayako bot can see is left out. No command removes a global total, for you or for your members. /leaderboard global shows up to 30 members from all servers by name, with their level and XP. The person who runs it can also look up any other user’s position. The data behind this leaderboard can be read on the web without signing in. Each entry holds a user ID, a name and an avatar, with level and XP.',
+		},
+		{
+			q: 'Does the bot store my members’ messages?',
+			a: 'Yes, for a limited time. Every Ayako bot that receives messages copies them into a store that all Ayako bots share. Each bot does this in every channel it can see, in every server. This bot does it even while "Enabled" is off. No feature of this bot uses the copies. They serve a technical check: before a bot edits or deletes a message, it looks up who wrote it. A copy holds the text, the author’s user ID and the times it was sent and edited. It also holds embeds, stickers and polls, with any buttons and menus. For attachments, it holds the file name, size and Discord link. The file itself is not copied. Mentioned users, roles and channels are stored as IDs. Forwarded messages are stored with their content. A reply is stored with the message it answers, including that author’s name and avatar. A copy stays for up to 7 days after a bot last received the message. An edit, an added link preview or a press on its buttons starts the 7 days again. So does a bot loading the message from Discord. After an edit, the earlier version also stays for up to 7 days. Copies can go sooner when the store is full. Deleting a message does not remove its copy. Deleting the whole channel or thread removes the current copies, and earlier versions of edited messages run out later. Once you remove this bot, it makes no new copies, and the ones it made run out. If another Ayako bot in your server receives messages, it keeps making copies. Separately, this bot keeps the last text it checked from each member in memory, to skip near-identical messages. It does this while "Enabled" is off too. The text goes after about one to two hours, and at every restart.',
 		},
 		{
 			q: 'Do members get a role I add for a level they already passed?',
 			a: 'Yes, if members keep every level role, which is the default. When a member sends a message, the bot looks for level roles that this member should have. It gives them any that are missing. It does this at most once an hour for each member. A member may therefore get the role up to an hour later, after another message. If you keep only the highest role, a member may have to wait for their next level-up.',
 		},
 		{
-			q: 'How does voice XP work?',
-			a: 'It is off by default, and you turn it on with "Voice XP Enabled". Once a minute, the bot gives XP to members in voice channels who can earn it. By default, a channel needs at least 2 such members. The bot asks for no permission to join or speak in voice channels.',
-		},
-		{
 			q: 'What happens to the levels if I remove the bot?',
-			a: 'Levels, XP and settings stay saved when the bot leaves. They are there again when you add it back. The bot takes no roles away when it leaves. To delete the XP earned in your server, use a reset in /settings leveling before you remove the bot.',
+			a: 'Levels, XP and settings stay saved when the bot leaves. They are there again when you add it back. Global totals stay too. The bot takes no roles away when it leaves. The data behind your server’s leaderboard also stays readable on the web. To delete your server’s XP and empty that list, run /settings leveling reset-all before you remove the bot.',
 		},
 	];
 </script>
@@ -348,14 +349,18 @@
 	</div>
 </section>
 
-<!-- ══ what earns xp ══ -->
+<!-- ══ what earns xp in your server ══ -->
 <section class="px-5 sm:px-8 py-20 sm:py-24 bg-paper-warm/60" use:reveal>
 	<div class="max-w-5xl mx-auto">
 		<header class="text-center max-w-2xl mx-auto">
 			<span class="label-specimen block mb-3">Figure 3 · The Sluice</span>
 			<h2 class="font-display font-semibold text-3xl sm:text-4xl text-ink leading-tight">
-				What earns XP
+				What earns XP in your server
 			</h2>
+			<p class="text-[1.05rem] text-ink-soft leading-relaxed mt-4">
+				These settings cover the XP that counts in your server. Global XP, a separate total across
+				servers, follows none of them. The questions further down explain it.
+			</p>
 		</header>
 
 		<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-11">

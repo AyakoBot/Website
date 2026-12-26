@@ -44,22 +44,22 @@
 				'The bot stores a member’s roles when they leave your server. It gives those roles back when they rejoin.',
 		},
 		{
+			icon: 'gate',
+			title: 'Permission overrides come back too',
+			body:
+				'A permission override allows or denies permissions to one member in one channel. The bot stores it and reapplies it when that member rejoins.',
+		},
+		{
 			icon: 'utility',
 			title: 'A message that stays at the bottom',
 			body:
 				'Pick one text message for a channel. When newer messages push it up, the bot posts it again at the bottom.',
 		},
 		{
-			icon: 'gate',
-			title: 'Bans return with the member',
-			body:
-				'A channel ban shuts one member out of one channel. The bot puts it back when that member rejoins.',
-		},
-		{
 			icon: 'security',
 			title: 'You choose what sticks',
 			body:
-				'Pick which roles come back and which channels the bot watches for bans. Roles and channel bans each have their own switch.',
+				'Pick which roles come back and which channels the bot watches. By default, it stores only channel bans, the overrides that shut a member out of a channel.',
 		},
 	];
 
@@ -68,12 +68,12 @@
 		{
 			title: 'A member leaves',
 			body:
-				'The bot stores the roles they had. By default, it leaves out roles managed by a bot, by server boosting or by an integration. An integration is a service linked to your server.',
+				'The bot stores the roles they had. By default, it leaves out roles managed by a bot, by server boosting or by an integration. An integration is a service linked to your server. If "Sticky-Channel-Perms enabled" is on, the bot stored permission overrides earlier, when they were set in the channel.',
 		},
 		{
 			title: 'The record waits',
 			body:
-				'Stored roles have no time limit. They wait for the member’s next return. Once the bot has given them back, it clears them and stores the roles afresh when the member next leaves.',
+				'Stored roles and overrides have no time limit. They wait for the member’s next return. Once the bot has given the roles back, it clears them. It stores the roles afresh when the member next leaves.',
 		},
 		{
 			title: 'The member rejoins',
@@ -81,9 +81,9 @@
 				'The bot looks up the member in its record as soon as they join again. At each start, it also looks for every stored member who rejoined while it was offline.',
 		},
 		{
-			title: 'Roles and bans go back on',
+			title: 'Roles and overrides go back on',
 			body:
-				'The bot gives back the stored roles that your filter allows. If "Sticky-Channel-Perms enabled" is on, it puts channel bans back too.',
+				'The bot gives back the stored roles that your filter allows. If "Sticky-Channel-Perms enabled" is on, it reapplies the stored permission overrides too. Allowed and denied permissions both come back as they were stored. The bot leaves out single permissions that it may not set. The 5 permissions of a channel ban come back all together or not at all.',
 		},
 	];
 
@@ -107,17 +107,41 @@
 		{
 			name: 'Only persist Channel-Bans',
 			reading:
-				'On by default. Switch it off to store every permission set for a single member, allowed or denied.',
+				'On by default. The bot then stores an override only if it is a channel ban, which Figure 3 explains. Switch it off to store every override for a single member. If you switch it on again later, the overrides stored before stay and still come back.',
 		},
 		{
 			name: 'Watched Channels',
 			reading:
-				'Pick text, voice, forum or other channels. Leave it empty to watch every channel. Threads are left out of this setting.',
+				'Pick text, voice, forum or other channels. Leave it empty to watch every channel and category. The picker offers no categories, so only an empty list covers them. Threads are left out of this setting.',
 		},
 	];
 
-	/** Figure 3 · The Ground Cover. */
+	/** Figure 3 · The Wire Fence. */
 	const figure3 = [
+		{
+			title: 'What the bot stores',
+			body:
+				'The bot stores overrides for single members in channels and categories. Overrides for roles are ignored. You set an override in the channel’s settings, by hand or with another bot. By default, the bot stores only channel bans. A channel ban is an override that denies a fixed set of 5 permissions. The set is View Channel, Send Messages and Send Messages in Threads, plus Add Reactions and Connect. It is the same for text and voice channels, so it covers both reacting and joining a call. Every other override is stored once you switch off "Only persist Channel-Bans". That includes one that denies only some of the 5.',
+		},
+		{
+			title: 'Reading the list',
+			body:
+				'"Stored Permissions" in the settings opens the list. Each entry names a member and the channel or category. Channel bans are marked "Channel Ban". Every other override is marked "Custom Overwrite", because the bot’s own texts call an override an overwrite. The list shows the 10 newest entries, and the total when there are more.',
+		},
+		{
+			title: 'Removing an override',
+			body:
+				'Remove the override in the channel’s settings while the member is in your server. The bot deletes its entry within about 30 seconds. If the channel changes again in that time, the 30 seconds start over. By default, the bot also deletes a channel ban’s entry when you stop denying any of its 5 permissions. The "Forget" button deletes an entry from the bot’s record and changes nothing in Discord. The override itself stays set in the channel. If your settings still cover it, the bot stores it again at the next permission change there. To end an override for good, remove it in the channel’s settings.',
+		},
+		{
+			title: 'What the bot may put back',
+			body:
+				'To reapply an override, the bot itself needs Manage Roles in the channel. Channel settings call this permission Manage Permissions. The invite asks for it, but a channel’s own settings can deny it to the bot. The bot skips any channel where it lacks this permission. It may set only permissions that it holds itself in the category the channel sits in. If the channel has no category, it must hold them across the server. The invite covers the 5 permissions of a channel ban. For an override with other permissions, the bot must hold those too. This limit ends once the channel’s own settings allow Manage Permissions for the bot. It may then set every permission except Manage Permissions. That one comes back only if the bot has Administrator, which the invite does not ask for.',
+		},
+	];
+
+	/** Figure 4 · The Ground Cover. */
+	const figure4 = [
 		{
 			title: 'Sticking a message',
 			body:
@@ -140,37 +164,13 @@
 		},
 	];
 
-	/** Figure 4 · The Wire Fence. */
-	const figure4 = [
-		{
-			title: 'What counts as a channel ban',
-			body:
-				'A channel ban is a fixed set of 5 permissions, all denied to one member in one channel. The set is View Channel, Send Messages and Send Messages in Threads, plus Add Reactions and Connect. It is the same for text and voice channels, so it covers both reacting and joining a call. You set it in the channel’s settings, by hand or with another bot. If only some of the 5 are denied, the bot does not count it as a channel ban. By default, it stores channel bans only.',
-		},
-		{
-			title: 'Reading the list',
-			body:
-				'"Stored Permissions" in the settings opens the list. Each entry names a channel and a member. Full bans are marked "Channel Ban". "Custom Overwrite" marks any other set of permissions allowed or denied to that one member in the channel. Those entries appear once you switch off "Only persist Channel-Bans". The list shows the 10 newest entries, and the total when there are more.',
-		},
-		{
-			title: 'Lifting a ban',
-			body:
-				'Lift the ban in the channel’s settings while the member is in your server. The bot deletes the entry within about 30 seconds. If the channel changes again in that time, the 30 seconds start over. By default, the bot also deletes the entry when you stop denying any of the 5 permissions. The "Forget" button deletes an entry from the bot’s record and changes nothing in Discord. The ban itself stays set in the channel. The bot reads the channel again at the next permission change there, finds the ban and stores it again. To end a ban for good, lift it in the channel’s settings.',
-		},
-		{
-			title: 'Access to the channel',
-			body:
-				'To put a ban back, the bot itself needs Manage Roles in the channel. The invite asks for it, but a channel’s own settings can deny it to the bot. The bot skips any channel where it lacks this permission.',
-		},
-	];
-
 	/** Figure 5 · The Mallet. */
 	const figure5 = [
 		'Run /settings roles sticky. You need the Manage Server permission. A setup guide is inside.',
 		'Open your server’s role list and drag the bot’s role above every role it should give back. Discord puts a new bot’s role at the bottom.',
-		'In the "Sticky Roles" group, choose which roles come back. Adding a role to "Filtered Roles" needs the Manage Roles permission. The role must also sit below your own highest role. The server owner can add any role. Then switch roles on with the toggle at the top. It is off by default.',
-		'For channel bans, open the "Sticky Channel-Perms" group and switch on "Sticky-Channel-Perms enabled". It is off by default, and the bot stores no bans until it is on. A ban from before that is stored at the next permission change in its channel.',
-		'Give the bot access to each private channel where it should keep a message or put back a ban.',
+		'In the "Sticky Roles" group, choose which roles come back. Adding a role to "Filtered Roles" needs the Manage Roles permission. The role must also sit below your own highest role. The server owner can add any role. Then switch roles on with the toggle at the top. It is off by default. Members who left before that get no roles back.',
+		'For permission overrides, open the "Sticky Channel-Perms" group and switch on "Sticky-Channel-Perms enabled". It is off by default, and the bot stores no overrides until it is on. An override from before that is stored at the next permission change in its channel. To store more than channel bans, switch off "Only persist Channel-Bans".',
+		'Give the bot access to each private channel where it should keep a message or reapply an override. For overrides, also allow Manage Permissions for the bot in that channel’s settings. Figure 3 explains what the bot needs in other channels.',
 		'To stick a message, right-click it, open "Apps" and pick "Stick Message".',
 	];
 
@@ -178,32 +178,32 @@
 	const faq = [
 		{
 			q: 'Why does it ask for Manage Roles and Manage Messages?',
-			a: 'The invite asks for 9 permissions. Manage Roles lets the bot give roles back. Discord also requires it to change a member’s channel permissions. Manage Messages lets it delete the old copy of a stuck message. Read Message History and Embed Links help it read that message and post it again. The other 5 are the ones a channel ban denies. They are View Channel, Send Messages and Send Messages in Threads, plus Add Reactions and Connect. Discord lets a bot deny a permission only if the bot holds that permission in your server. The bot also uses View Channel and Send Messages to post the stuck message. It has no permission to ban, kick or time out anyone.',
+			a: 'The invite asks for 9 permissions. Manage Roles lets the bot give roles back. Discord also requires it to set a permission override for a member. Channel settings call it Manage Permissions. Manage Messages lets it delete the old copy of a stuck message. Read Message History and Embed Links help it read that message and post it again. The other 5 are the ones a channel ban denies. They are View Channel, Send Messages and Send Messages in Threads, plus Add Reactions and Connect. Discord usually lets a bot allow or deny only permissions that the bot holds itself. It checks this in the channel’s category, or across the server if there is no category. A channel that allows Manage Permissions for the bot is the exception. The bot also uses View Channel and Send Messages to post the stuck message. It has no permission to ban, kick or time out anyone.',
 		},
 		{
 			q: 'Do staff roles come back too?',
 			a: 'Yes, if they sit below the bot’s own role. On the default settings, a former moderator who rejoins gets the moderator role back. To hold a role back, list it in "Filtered Roles" and keep "Filter Mode" on "Exclude".',
 		},
 		{
-			q: 'What happens to a role the bot cannot give back?',
-			a: 'Discord lets a bot give only roles below its own. A stored role above it stays on the record, even if the member leaves again. The bot tries it again at its next start and whenever the member rejoins. If someone gives the member that role by hand, the member keeps it and the bot deletes its stored entry. If someone later takes the role away, the bot does not give it back.',
-		},
-		{
-			q: 'Does it know about roles and bans from before I added it?',
-			a: 'Roles are stored when a member leaves, so members who left before setup get none back. The bot reads a channel’s permissions only when they change. It therefore finds an older ban at the next permission change in that channel. After that, the ban appears under "Stored Permissions".',
+			q: 'What happens to a role or permission the bot cannot give back?',
+			a: 'Discord lets a bot give only roles below its own. A stored role above it stays on the record, even if the member leaves again. The bot tries it again at its next start and whenever the member rejoins. If someone gives the member that role by hand, the member keeps it and the bot deletes its stored entry. If someone later takes the role away, the bot does not give it back. In a permission override, the bot leaves out each permission it may not set and reapplies the rest. The 5 permissions of a channel ban come back all together or not at all. After a partial return, the smaller override replaces the stored one. What was left out is then gone from the bot’s record.',
 		},
 		{
 			q: 'What does the bot keep about a member who left, and for how long?',
-			a: 'It keeps the member’s ID, their roles and the channel permissions stored for them. There is no time limit. "Forget" deletes a channel permission. The settings have no button to delete the stored roles of one member. If you remove the bot, the stored data stays. It is there again when you add the bot back. If you switch off roles or channel bans, the bot stops storing them. A member who rejoins while a part is off gets nothing back from it. The bot also deletes what that part stored for them.',
+			a: 'It keeps the member’s ID, their roles and the permission overrides stored for them. There is no time limit. "Forget" deletes a stored override. The settings have no button to delete the stored roles of one member. If you remove the bot, the stored data stays. It is there again when you add the bot back. If you switch off roles or overrides, the bot stops storing them. A member who rejoins while a part is off gets nothing back from it. The bot also deletes what that part stored for them. The next answer covers copies of messages.',
+		},
+		{
+			q: 'Does the bot store copies of messages?',
+			a: 'Yes. All Ayako bots share one store of message copies. This bot adds every message it receives, in every server and in all channels it can see. That happens even while its features are off. A copy holds the author’s user ID, the text and the times the message was sent and edited. It also holds embeds, polls and stickers, as well as buttons and menus. Mentioned members, roles and channels are stored by their IDs. Of a file, the copy holds the name, the size and the Discord link. Forwarded content is stored too. The copy of a reply includes the message it answers, with that author’s name and avatar. A copy is kept for up to 7 days after an Ayako bot last received the message. An edit, an added link preview or a press on one of its buttons starts the 7 days again. So does a bot loading the message from Discord. After an edit, the earlier version is kept for up to 7 days too. Copies can go sooner when the store is full. Deleting a message or removing the bot does not delete the copies. Deleting a whole channel or thread deletes its copies, except earlier versions of edited messages. This bot’s features do not use the copies. The bot only looks one up before it edits or deletes a message, to see who wrote it.',
 		},
 	];
 </script>
 
 <svelte:head>
-	<title>Ayako | Sticky: sticky roles, messages and channel bans</title>
+	<title>Ayako | Sticky: sticky roles, permissions and messages</title>
 	<meta
 		name="description"
-		content="Free Discord bot for sticky roles and messages. Roles and channel bans return when a member rejoins, and a message stays at the bottom of a channel."
+		content="Free Discord bot that gives rejoining members their roles and channel permission overrides back. It also keeps a message at the bottom of a channel."
 	/>
 	<link rel="canonical" href="https://ayakobot.com/bots/sticky" />
 </svelte:head>
@@ -229,14 +229,14 @@
 		<h1
 			class="font-display font-semibold text-4xl sm:text-6xl text-ink leading-[1.08] [animation:fade-up_0.7s_0.16s_var(--ease-organic)_both]"
 		>
-			Roles and messages that stick
+			Roles, permissions and messages that stick
 		</h1>
 
 		<p
 			class="text-lg sm:text-xl text-ink-soft leading-relaxed max-w-2xl mx-auto mt-6 [animation:fade-up_0.7s_0.24s_var(--ease-organic)_both]"
 		>
-			The bot gives members their roles back when they rejoin your server. It can also keep a message
-			at the bottom of a channel and bring back channel bans.
+			When a member rejoins your server, the bot gives back their roles and the permission overrides
+			they had on channels. It can also keep a message at the bottom of a channel.
 		</p>
 
 		<div
@@ -323,8 +323,8 @@
 				What you can set
 			</h2>
 			<p class="text-[1.05rem] text-ink-soft leading-relaxed mt-4">
-				The first three settings are for roles. The last two are for channel permissions, which allow or
-				deny things to one member in one channel. A channel ban is one case of these.
+				The first three settings are for roles. The last two are for permission overrides, which allow
+				or deny permissions to one member in one channel or category.
 			</p>
 		</header>
 
@@ -345,13 +345,13 @@
 	</div>
 </section>
 
-<!-- ══ how a message stays at the bottom ══ -->
+<!-- ══ how permission overrides come back ══ -->
 <section class="px-5 sm:px-8 py-20 sm:py-24 bg-paper-warm/60" use:reveal>
 	<div class="max-w-5xl mx-auto">
 		<header class="text-center max-w-2xl mx-auto">
-			<span class="label-specimen block mb-3">Figure 3 · The Ground Cover</span>
+			<span class="label-specimen block mb-3">Figure 3 · The Wire Fence</span>
 			<h2 class="font-display font-semibold text-3xl sm:text-4xl text-ink leading-tight">
-				How a message stays at the bottom
+				How permission overrides come back
 			</h2>
 		</header>
 
@@ -369,13 +369,13 @@
 	</div>
 </section>
 
-<!-- ══ how channel bans come back ══ -->
+<!-- ══ how a message stays at the bottom ══ -->
 <section class="px-5 sm:px-8 py-20 sm:py-24" use:reveal>
 	<div class="max-w-5xl mx-auto">
 		<header class="text-center max-w-2xl mx-auto">
-			<span class="label-specimen block mb-3">Figure 4 · The Wire Fence</span>
+			<span class="label-specimen block mb-3">Figure 4 · The Ground Cover</span>
 			<h2 class="font-display font-semibold text-3xl sm:text-4xl text-ink leading-tight">
-				How channel bans come back
+				How a message stays at the bottom
 			</h2>
 		</header>
 
@@ -466,12 +466,12 @@
 		<span class="label-specimen !text-leaf-soft block mb-4">The Last Plate</span>
 
 		<h2 class="font-display font-semibold text-3xl sm:text-5xl text-paper leading-tight">
-			Keep roles and messages in place
+			Keep roles, permissions and messages in place
 		</h2>
 
 		<p class="text-lg text-leaf-soft leading-relaxed max-w-xl mx-auto mt-5">
-			Ayako | Sticky brings roles back on rejoin and keeps a message at the bottom of a channel. It is
-			free, with no paid plan.
+			Ayako | Sticky brings back roles and permission overrides, and it keeps a message at the bottom
+			of a channel. It is free, with no paid plan.
 		</p>
 
 		<div class="flex flex-col items-center gap-4 mt-9">

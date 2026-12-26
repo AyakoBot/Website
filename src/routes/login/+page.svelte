@@ -20,6 +20,17 @@
 
 	const code = page.url.searchParams.has('code');
 	let checked = $state(true);
+	// Set by /login when the API took no code; the wait is in seconds.
+	const failed = $derived.by(() => {
+		const why = page.url.searchParams.get('failed');
+		if (why === null) return '';
+		const minutes = Math.min(10, Math.ceil(Number(page.url.searchParams.get('wait')) / 60));
+		if (why === '429' && minutes > 0) {
+			return `Too many sign-in attempts. Try again in ${minutes} ${minutes === 1 ? 'minute' : 'minutes'}.`;
+		}
+		if (why === '503') return 'Too many people are signing in at once. Try again in a few seconds.';
+		return 'Discord did not complete the sign-in. Try again.';
+	});
 </script>
 
 {#if code || !consent}
@@ -58,6 +69,10 @@
 			<span class="label-specimen block mb-3">Log-In</span>
 			<h1 class="font-display font-semibold text-3xl sm:text-4xl text-ink mb-2">Sign the Guestbook</h1>
 			<p class="annotation text-xl mb-7 rotate-[-1deg]">log in with your Discord account</p>
+
+			{#if failed}
+				<p class="text-ink font-semibold mb-7 leading-relaxed" role="alert">{failed}</p>
+			{/if}
 
 			<form method="POST" action="?/login">
 				<div class="flex justify-center mb-7">

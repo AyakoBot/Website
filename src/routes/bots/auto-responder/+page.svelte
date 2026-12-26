@@ -24,7 +24,8 @@
 	 *   - Currency rewards for a reply
 	 *   - Rewards earned by levelling up
 	 *   - Filtering personal replies through Discord AutoMod
-	 *   - What the bot stores of the messages it reads
+	 *   - Where the message copies are hosted, whether they are encrypted and who can read them
+	 *   - The permission check that reads a copy
 	 *   - Which rule wins when several match
 	 *   - The 10 minute pause after a failure
 	 *   - The pause after a block
@@ -166,13 +167,37 @@
 		},
 	];
 
-	/** Figure 5 · The Hose Reel. */
+	/** Figure 5 · The Leaf Pile. */
 	const figure5 = [
+		{
+			title: 'A copy of every message',
+			body:
+				'The bot stores a copy of every message it receives in the channels it can see. That includes messages from other bots and from webhooks. This happens in every server, with or without rules, and no setting stops it. All Ayako bots share one store for these copies. Ayako | Logs, a separate bot, can show deleted messages from the same store.',
+		},
+		{
+			title: 'What a copy holds',
+			body:
+				'A copy holds the text, the times it was sent and edited, and the author’s ID. An ID is the number Discord gives an account, role or channel. Mentioned members, roles and channels are stored as IDs too. Embeds, polls and stickers are part of the copy, and so are buttons and menus. For a file, it holds the name, size and Discord link. The file itself is not stored. A forwarded message is stored with its content. The copy of a reply includes the message it answers, with that author’s name and avatar.',
+		},
+		{
+			title: 'How long a copy stays',
+			body:
+				'A copy runs out 7 days after an Ayako bot last received the message. An edit, an added link preview or a press on one of its buttons starts the 7 days again. The same happens when an Ayako bot loads the message from Discord. After an edit, the earlier version stays for up to 7 days too. Copies can go sooner when the store is full.',
+		},
+		{
+			title: 'What removes a copy',
+			body:
+				'Deleting a message does not remove its copy. Deleting the whole channel or thread removes the current copies. Earlier versions of edited messages stay until they run out. Removing the bot does not remove any copies.',
+		},
+	];
+
+	/** Figure 6 · The Hose Reel. */
+	const figure6 = [
 		'Run /settings automation auto-responder and press "Create new" to add a reply rule. You need the Manage Server permission.',
 		'Open the "Trigger" group and enter your words under "Triggers".',
 		'Open the "Response" group. Write a "Reply" or pick a "Reply Design". /embed-builder and /component-builder make designs in a private thread. If your server restricts private threads, also give the bot’s role Create Private Threads. The invite does not include that one.',
 		'Use the "Authors" and "Channels" groups if the rule should cover only part of your server. For a private channel, give the bot’s role access to it first.',
-		'Switch on "Active". A new rule is off, and it needs a reply before you can switch it on. Reaction rules work the same way in /settings automation auto-react.',
+		'Switch on "Active". A new rule is off, and it needs a reply before you can switch it on. Reaction rules are set up the same way in /settings automation auto-react, and they need at least one emoji.',
 		'To let members set their own replies, add a reward in /settings roles auto-responder-rewards. For reactions, use /settings roles auto-react-rewards. Under "Qualifying Roles", pick the roles that get the reward. Then switch on the reward’s "Active" setting.',
 	];
 
@@ -180,11 +205,11 @@
 	const faq = [
 		{
 			q: 'Why does it ask for Read Message History and Use External Emojis?',
-			a: 'Discord requires Read Message History when a bot replies to a message or adds a reaction. The bot checks for Use External Emojis before it reacts with any custom emoji. Embed Links lets it send a saved embed, which is a message in a box. View Channel lets it see the messages it checks. Send Messages and Add Reactions let it post replies and add emojis. Send Messages in Threads lets it reply inside threads. It has no permission to delete messages, ban or time out anyone.',
+			a: 'Discord requires Read Message History when a bot replies to a message or adds a reaction. The bot checks for Use External Emojis before it reacts with any custom emoji. Embed Links lets it send a saved embed, which is a message in a box. View Channel lets it see the messages it checks and stores. Send Messages and Add Reactions let it post replies and add emojis. Send Messages in Threads lets it reply inside threads. It has no permission to delete messages, ban or time out anyone.',
 		},
 		{
-			q: 'Which messages does it look at?',
-			a: 'It checks new messages from members for your trigger words. It skips bots, webhooks and edited messages. To read message text, a bot needs a Discord setting called Message Content. It is separate from the 7 permissions. The team behind the bot has switched it on, so there is nothing to set up in your server.',
+			q: 'Which messages does it check, and does it store them?',
+			a: 'It checks new messages from members for your trigger words. This check skips bots, webhooks and edited messages. The bot also stores a copy of every message it receives in the channels it can see. It does this in every server, and you cannot switch it off. A copy runs out 7 days after an Ayako bot last received the message. Deleting the message does not remove its copy. The section "What the bot stores" on this page has the details. To read message text, a bot needs a Discord setting called Message Content. It is separate from the 7 permissions. The team behind the bot has switched it on, so there is nothing to set up in your server.',
 		},
 		{
 			q: 'Can it flood a busy channel?',
@@ -195,8 +220,8 @@
 			a: 'Only members with a role you pick can set one. Links are refused and mentions ping nobody. A line above each personal reply names the member who set it. You can also list users and roles that never get a reward.',
 		},
 		{
-			q: 'What happens to my rules if I remove the bot?',
-			a: 'Your rules stay saved, and so do the words your members set. They are there again when you add the bot back.',
+			q: 'What stays saved if I remove the bot?',
+			a: 'Your rules stay saved, and so do the words your members set. They are there again when you add the bot back. Copies of messages also stay until they run out. Once the bot is gone, it makes no new copies. Any other Ayako bot in your server that receives messages still makes them.',
 		},
 	];
 </script>
@@ -399,20 +424,49 @@
 	</div>
 </section>
 
-<!-- ══ how to set it up ══ -->
+<!-- ══ what the bot stores ══ -->
 <section class="px-5 sm:px-8 py-20 sm:py-24 bg-paper-warm/60" use:reveal>
+	<div class="max-w-5xl mx-auto">
+		<header class="text-center max-w-2xl mx-auto">
+			<span class="label-specimen block mb-3">Figure 5 · The Leaf Pile</span>
+			<h2 class="font-display font-semibold text-3xl sm:text-4xl text-ink leading-tight">
+				What the bot stores
+			</h2>
+			<p class="text-[1.05rem] text-ink-soft leading-relaxed mt-4">
+				The bot saves your rules and the words your members set. It also stores copies of messages. The
+				copies are a by-product of how Ayako bots receive messages, and this bot’s features work without
+				them.
+			</p>
+		</header>
+
+		<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-11">
+			{#each figure5 as item, ci (item.title)}
+				<div
+					class="card-paper !bg-paper px-6 py-5 {ci % 2 === 0 ? 'rotate-[-0.4deg]' : 'rotate-[0.4deg]'}"
+					use:reveal={{ delay: ci * 0.06 }}
+				>
+					<h3 class="font-display font-semibold text-lg text-ink leading-snug">{item.title}</h3>
+					<p class="text-[0.95rem] text-ink-soft leading-relaxed mt-1.5">{item.body}</p>
+				</div>
+			{/each}
+		</div>
+	</div>
+</section>
+
+<!-- ══ how to set it up ══ -->
+<section class="px-5 sm:px-8 py-20 sm:py-24" use:reveal>
 	<div class="max-w-3xl mx-auto">
 		<header class="text-center max-w-2xl mx-auto">
-			<span class="label-specimen block mb-3">Figure 5 · The Hose Reel</span>
+			<span class="label-specimen block mb-3">Figure 6 · The Hose Reel</span>
 			<h2 class="font-display font-semibold text-3xl sm:text-4xl text-ink leading-tight">
 				How to set it up
 			</h2>
 		</header>
 
 		<ol class="flex flex-col gap-0 mt-11" use:reveal>
-			{#each figure5 as step, si (step)}
+			{#each figure6 as step, si (step)}
 				<li
-					class="flex items-start gap-4 border-t border-ink/15 py-4 {si === figure5.length - 1
+					class="flex items-start gap-4 border-t border-ink/15 py-4 {si === figure6.length - 1
 						? 'border-b'
 						: ''}"
 				>

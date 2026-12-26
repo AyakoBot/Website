@@ -30,7 +30,7 @@
 	const points = [
 		{ lead: 'XP for messages.', rest: 'Voice time can earn XP too, once you turn it on.' },
 		{ lead: 'Roles at levels you pick.', rest: 'Members keep every one, or only the highest.' },
-		{ lead: 'You decide what earns XP.', rest: 'Raise or lower it by channel and by role.' },
+		{ lead: 'XP rules for your server.', rest: 'Raise or lower XP by channel and by role.' },
 	];
 
 	const specimens = [

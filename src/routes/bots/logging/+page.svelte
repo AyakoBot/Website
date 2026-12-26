@@ -44,7 +44,7 @@
 			icon: 'logging',
 			title: 'Deleted and edited messages',
 			body:
-				'The bot keeps a copy of new messages for up to 7 days, so a deletion can show the text. An edit shows the text before and after.',
+				'The bot keeps a temporary copy of new messages, so a deletion can show the text. An edit shows the text before and after.',
 		},
 		{
 			icon: 'moderation',
@@ -125,14 +125,14 @@
 	/** Figure 4 · The Rain Barrel. */
 	const figure4 = [
 		{
-			title: 'A copy for up to 7 days',
+			title: 'A temporary copy',
 			body:
-				'When a message is deleted, Discord tells the bot which one, without its text. So the bot keeps a copy of messages sent or edited since it joined, in every channel it can see. Each copy stays for up to 7 days after the message was sent or last edited. Deleting the message does not remove it.',
+				'When a message is deleted, Discord tells the bot which one, without its text. So the bot keeps a copy of messages sent or edited since it joined, in every channel it can see. A copy runs out at the latest 7 days after an Ayako bot last received the message. An edit starts the 7 days again. Deleting the message does not remove the copy.',
 		},
 		{
-			title: 'When there is no copy',
+			title: 'What a copy holds',
 			body:
-				'A message may have no copy if it is from before the bot joined or its copy ran out. The entry then shows only the channel and the message’s ID, the number Discord gives it.',
+				'Besides the text, a copy holds the author’s user ID, the time and parts such as link previews or polls. Of a file, it holds the name, size and Discord link. The file itself is not stored. For a reply, the copy includes the message it answers, with that author’s name and avatar. A message may have no copy if it is from before the bot joined or its copy ran out. The entry then shows only the channel and the message’s ID, the number Discord gives it.',
 		},
 		{
 			title: 'The log itself',
@@ -149,7 +149,7 @@
 	/** Figure 5 · The Chopping Block. */
 	const figure5 = [
 		'Create a channel for your logs. Let only the people who may read deleted messages see it.',
-		'Give the bot View Channel, Send Messages and Attach Files in that channel. If your server also has Ayako, the larger bot with the same logs, this bot needs its own access. This bot then posts the logs, once per event. Entries for a channel the bot cannot see are lost. The bot does not post them later.',
+		'Give the bot View Channel, Send Messages and Attach Files in that channel. If your server also has Ayako, the larger bot with the same logs, this bot needs its own access. This bot then posts the logs, and Ayako adds no second entry for the same event. Entries for a channel the bot cannot see are lost. The bot does not post them later.',
 		'Run /settings logs logging. The person who runs it needs Manage Server, the Discord permission for changing a server’s settings. The setup guide inside explains the channel settings and the bot’s View Audit Log permission. You can also switch logging on there.',
 		'Use the menu below the settings to move between groups such as "Messages" and "Bans". Pick a channel for each event you want.',
 		'Press the "Disabled" button at the top to switch logging on. It then reads "Enabled".',
@@ -167,7 +167,7 @@
 		},
 		{
 			q: 'What does it keep of my members’ messages?',
-			a: 'It copies messages sent or edited while it is in your server, in every channel it can see. It does this in every server it is in, whether logging is on or off. The log takes the text of deleted and edited messages from there. Each copy stays for up to 7 days after the message was sent or last edited. It can go sooner when the storage is full. Deleting the message does not remove the copy. After an edit, the bot keeps the old and the new text for up to 7 days from the edit. Once you remove the bot, it makes no new copies. The copies it already has are not deleted, and they run out within 7 days. Other Ayako bots that can read messages share these copies, and the larger Ayako bot is one of them. If such a bot is in your server, it keeps making copies after you remove this one. The log entries are messages in your own channels. The bot keeps no separate archive of them.',
+			a: 'It copies messages sent or edited while it is in your server, in every channel it can see. It does this in every server it is in, whether logging is on or off. The log takes the text of deleted and edited messages from there. A copy runs out at the latest 7 days after an Ayako bot last received the message. It can go sooner when the storage is full. An edit, an added link preview or a press on one of the message’s buttons starts the 7 days again. So does a bot that loads the message from Discord. A copy can therefore still exist more than 7 days after the message was sent or edited. Deleting the message does not remove the copy. After an edit, the bot also keeps the earlier version, for up to 7 days after it was replaced. Deleting the whole channel or thread removes the current copies, and earlier versions stay until they run out. Once you remove the bot, it makes no new copies. The copies it already has are not deleted. They run out within 7 days, unless another Ayako bot receives the messages again. Other Ayako bots that can read messages share these copies, and the larger Ayako bot is one of them. If such a bot is in your server, it keeps making copies after you remove this one. The log entries are messages in your own channels. The bot keeps no separate archive of them.',
 		},
 		{
 			q: 'Can I keep other bots out of the log?',
